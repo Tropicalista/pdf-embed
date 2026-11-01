@@ -3,7 +3,6 @@ import { DataForm } from '@wordpress/dataviews/wp';
 import { useEntityProp } from '@wordpress/core-data';
 
 export const Settings = ( { attributes, setAttributes } ) => {
-	const [ pdfEmbedSettings ] = useEntityProp( 'root', 'site', 'pdf_embed' );
 	const { config } = attributes;
 
 	const handleChange = ( edits ) => {
@@ -22,7 +21,7 @@ export const Settings = ( { attributes, setAttributes } ) => {
 
 	return (
 		<DataForm
-			data={ config }
+			data={ config || pdf_embed }
 			fields={ newFields }
 			form={ {
 				fields: [

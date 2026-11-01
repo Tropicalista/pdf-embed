@@ -56,7 +56,7 @@ export default function Edit( props ) {
 		},
 	} );
 
-	if ( window.pdf_embed?.apiKey || pdfEmbedSettings?.apiKey ) {
+	if ( pdf_embed?.apiKey || pdfEmbedSettings?.apiKey ) {
 		return (
 			<Fragment>
 				<InspectorControls>
