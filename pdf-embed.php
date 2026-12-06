@@ -10,7 +10,7 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: pdf-embed
  *
- * @package     Formello/PdfEmbed
+ * @package PDF_Embed
  */
 
 require __DIR__ . '/vendor/autoload.php';
@@ -136,7 +136,7 @@ function pdf_embed_admin_page() {
 /**
  * Register settings
  */
-function pdf_embed_setting() {
+function pdf_embed2_setting() {
 	$options = get_option( 'pdf_embed', false );
 
 	wp_add_inline_script(
@@ -150,7 +150,7 @@ function pdf_embed_setting() {
 		'before'
 	);
 }
-add_action( 'init', 'pdf_embed_setting' );
+add_action( 'init', 'pdf_embed2_setting' );
 
 /**
  * Adds pdf embed to button
@@ -185,7 +185,7 @@ function pdf_embed_settings_link( $links, $plugin_file_name ) {
 					),
 					'admin.php'
 				),
-				esc_html__( 'Settings' )
+				esc_html__( 'Settings', 'pdf-embed' )
 			)
 		);
 	}
@@ -236,8 +236,8 @@ add_action( 'pdf-embed_tracker_optin', 'pdf_embed_tracker_optin', 10 );
  * This function runs when WordPress completes its upgrade process
  * It iterates through each plugin updated to see if ours is included
  *
- * @param $upgrader_object
- * @param $options Array
+ * @param object $upgrader_object The upgrader object.
+ * @param array  $options array of bulk item update data.
  */
 function pdf_embed_upgrade_completed( $upgrader_object, $options ) {
 	// The path to our plugin's main file.

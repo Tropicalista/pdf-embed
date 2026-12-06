@@ -2,7 +2,7 @@
 /**
  * Uninstall hook
  *
- * @package popper
+ * @package PdfEmbed
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
