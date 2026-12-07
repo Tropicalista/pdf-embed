@@ -30,3 +30,5 @@ node_modules/
 
 formello.sublime-project
 formello.sublime-workspace
+package-lock.json
+composer.lock

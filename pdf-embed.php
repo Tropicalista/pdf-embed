@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Pdf Embed
+ * Plugin Name: Pdf Embed FIXED
  * Plugin URI:  https://www.francescopepe.com/
  * Description: PDF embedded with official Adobe API.
  * Version:     0.6.3
@@ -10,147 +10,103 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: pdf-embed
  *
- * @package PDF_Embed
+ * @package PdfEmbed
  */
+
+defined( 'ABSPATH' ) || exit;
 
 require __DIR__ . '/vendor/autoload.php';
+require_once plugin_dir_path( __FILE__ ) . 'build/build.php';
 
-/**
- * Registers the block using the metadata loaded from the `block.json` file.
- * Behind the scenes, it registers also all assets so they can be enqueued
- * through the block editor in the corresponding context.
- *
- * @see https://developer.wordpress.org/block-editor/how-to-guides/block-tutorial/writing-your-first-block-type/
- */
-function pdf_embed_block_init() {
-	register_block_type_from_metadata(
-		__DIR__ . '/build'
-	);
-
-	$defaults = array(
-		'apiKey'                   => '',
-		'measurementId'            => '',
-		'embedMode'                => 'FULL_WINDOW',
-		'showZoomControl'          => true,
-		'showAnnotationTools'      => true,
-		'showFullScreen'           => true,
-		'defaultViewMode'          => 'FIT_PAGE',
-		'enableFormFilling'        => false,
-		'showDownloadPDF'          => true,
-		'showPrintPDF'             => true,
-		'exitPDFViewerType'        => 'CLOSE',
-		'showThumbnails'           => true,
-		'showBookmarks'            => true,
-		'enableLinearization'      => false,
-		'enableAnnotationAPIs'     => false,
-		'includePDFAnnotations'    => false,
-		'enableSearchAPIs'         => true,
-		'showDisabledSaveButton'   => true,
-		'focusOnRendering'         => true,
-		'showFullScreenViewButton' => true,
-		'dockPageControls'         => true,
-		'enableTextSelection'      => false,
-	);
-
-	$strings = array( 'apiKey', 'measurementId', 'embedMode', 'defaultViewMode', 'exitPDFViewerType' );
-
-	$properties = array();
-
-	foreach ( $defaults as $key => $value ) {
-		if ( in_array( $key, $strings, true ) ) {
-			$properties[ $key ] = array(
-				'type' => 'string',
-			);
-		} else {
-			$properties[ $key ] = array(
-				'type' => 'boolean',
-			);
-		}
+add_action(
+	'admin_menu',
+	function () {
+		add_submenu_page(
+			'options-general.php',
+			__( 'PDF Embed', 'pdf-embed' ),
+			__( 'PDF Embed', 'pdf-embed' ),
+			'manage_options',
+			'pdf-embed-settings-wp-admin',
+			'pdf_embed_pdf_embed_settings_wp_admin_render_page'
+		);
 	}
+);
 
-	$args = array(
-		'type'         => 'object',
-		'default'      => $defaults,
-		'show_in_rest' => array(
-			'schema' => array(
-				'type'                 => 'object',
-				'properties'           => $properties,
-				'additionalProperties' => false,
+add_action(
+	'init',
+	function () {
+		register_block_type( __DIR__ . '/build/blocks/pdf-block' );
+
+		$defaults = array(
+			'apiKey'                   => '',
+			'measurementId'            => '',
+			'embedMode'                => 'FULL_WINDOW',
+			'showZoomControl'          => true,
+			'showAnnotationTools'      => true,
+			'showFullScreen'           => true,
+			'defaultViewMode'          => 'FIT_PAGE',
+			'enableFormFilling'        => false,
+			'showDownloadPDF'          => true,
+			'showPrintPDF'             => true,
+			'exitPDFViewerType'        => 'CLOSE',
+			'showThumbnails'           => true,
+			'showBookmarks'            => true,
+			'enableLinearization'      => false,
+			'enableAnnotationAPIs'     => false,
+			'includePDFAnnotations'    => false,
+			'enableSearchAPIs'         => true,
+			'showDisabledSaveButton'   => true,
+			'focusOnRendering'         => true,
+			'showFullScreenViewButton' => true,
+			'dockPageControls'         => true,
+			'enableTextSelection'      => false,
+		);
+
+		$strings = array( 'apiKey', 'measurementId', 'embedMode', 'defaultViewMode', 'exitPDFViewerType' );
+
+		$properties = array();
+
+		foreach ( $defaults as $key => $value ) {
+			if ( in_array( $key, $strings, true ) ) {
+				$properties[ $key ] = array(
+					'type' => 'string',
+				);
+			} else {
+				$properties[ $key ] = array(
+					'type' => 'boolean',
+				);
+			}
+		}
+
+		$args = array(
+			'type'         => 'object',
+			'default'      => $defaults,
+			'show_in_rest' => array(
+				'schema' => array(
+					'type'                 => 'object',
+					'properties'           => $properties,
+					'additionalProperties' => false,
+				),
 			),
-		),
-	);
-	register_setting( 'pdf_embed', 'pdf_embed', $args );
-}
-add_action( 'init', 'pdf_embed_block_init' );
+		);
 
-/**
- * Add menu item
- */
-function pdf_embed_admin_menu() {
-	$dashboard_hook = add_options_page(
-		__( 'PDF Embed Settings', 'pdf-embed' ),
-		__( 'PDF Embed', 'pdf-embed' ),
-		'manage_options',
-		'pdf-embed',
-		'pdf_embed_admin_page'
-	);
-	add_action( 'load-' . $dashboard_hook, 'pdf_embed_enqueue_admin_js' );
-}
-add_action( 'admin_menu', 'pdf_embed_admin_menu' );
+		register_setting( 'pdf_embed', 'pdf_embed', $args );
 
-/**
- * Enqueue admin JavaScript
- *
- * @return void
- */
-function pdf_embed_enqueue_admin_js() {
-	$asset_file = include plugin_dir_path( __FILE__ ) . 'build/admin-script.asset.php';
+		$options = get_option( 'pdf_embed', false );
 
-	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+		wp_add_inline_script(
+			'tropicalista-pdfembed-view-script',
+			'const pdfEmbed = ' . wp_json_encode( $options ),
+			'before'
+		);
+		wp_add_inline_script(
+			'tropicalista-pdfembed-editor-script',
+			'const pdfEmbed = ' . wp_json_encode( $options ),
+			'before'
+		);
+	}
+);
 
-	wp_enqueue_script(
-		'pdf-embed-script',
-		plugins_url( 'build/admin-script.js', __FILE__ ),
-		$asset_file['dependencies'],
-		$asset_file['version'],
-		true
-	);
-
-	wp_enqueue_style(
-		'pdf-embed-style',
-		plugins_url( 'build/style-admin-script.css', __FILE__ ),
-		array( 'wp-components', 'wp-reset-editor-styles' ),
-		$asset_file['version']
-	);
-}
-
-/**
- * Admin page HTML
- */
-function pdf_embed_admin_page() {
-	?>
-	<div id="pdf-embed"></div>
-	<?php
-}
-
-/**
- * Register settings
- */
-function pdf_embed2_setting() {
-	$options = get_option( 'pdf_embed', false );
-
-	wp_add_inline_script(
-		'tropicalista-pdfembed-view-script',
-		'const pdf_embed = ' . wp_json_encode( $options ),
-		'before'
-	);
-	wp_add_inline_script(
-		'tropicalista-pdfembed-editor-script',
-		'const pdf_embed = ' . wp_json_encode( $options ),
-		'before'
-	);
-}
-add_action( 'init', 'pdf_embed2_setting' );
 
 /**
  * Adds pdf embed to button
@@ -181,7 +137,7 @@ function pdf_embed_settings_link( $links, $plugin_file_name ) {
 				'<a href="%s">%s</a>',
 				add_query_arg(
 					array(
-						'page' => 'pdf-embed',
+						'page' => 'pdf-embed-settings-wp-admin',
 					),
 					'admin.php'
 				),
@@ -236,7 +192,7 @@ add_action( 'pdf-embed_tracker_optin', 'pdf_embed_tracker_optin', 10 );
  * This function runs when WordPress completes its upgrade process
  * It iterates through each plugin updated to see if ours is included
  *
- * @param object $upgrader_object The upgrader object.
+ * @param object $upgrader_object object of the upgrader.
  * @param array  $options array of bulk item update data.
  */
 function pdf_embed_upgrade_completed( $upgrader_object, $options ) {

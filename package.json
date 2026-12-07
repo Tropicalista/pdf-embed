@@ -1,27 +1,48 @@
 {
-	"name": "pdf-embed",
-	"version": "0.5.9",
-	"description": "Example block written with ESNext standard and JSX support – build step required.",
-	"author": "The WordPress Contributors",
-	"license": "GPL-2.0-or-later",
-	"main": "build/index.js",
-	"scripts": {
-		"build": "wp-scripts build",
-		"build-blocks-manifest": "wp-scripts build-blocks-manifest",
-		"format": "wp-scripts format",
-		"lint:css": "wp-scripts lint-style",
-		"lint:js": "wp-scripts lint-js",
-		"start": "wp-scripts start",
-		"packages-update": "wp-scripts packages-update"
-	},
-	"dependencies": {
-		"@wordpress/block-editor": "^15.15.0",
-		"@wordpress/blocks": "^15.15.0",
-		"@wordpress/dataviews": "^13.1.0",
-		"@wordpress/i18n": "^6.15.0",
-		"clsx": "^2.1.1"
-	},
-	"devDependencies": {
-		"@wordpress/scripts": "^31.7.0"
-	}
+  "name": "pdf-embed",
+  "private": true,
+  "scripts": {
+    "format": "wp-scripts format",
+    "build": "npm run build:admin && npm run build:blocks",
+    "build:admin": "wp-build",
+    "build:blocks": "wp-scripts build --webpack-src-dir=blocks --output-path=build/blocks --webpack-copy-php",
+    "dev": "npm-run-all --parallel dev:admin dev:blocks",
+    "dev:admin": "wp-build --watch",
+    "dev:blocks": "wp-scripts start --webpack-src-dir=blocks --output-path=build/blocks --webpack-copy-php"
+  },
+  "wpPlugin": {
+    "name": "pdf_embed",
+    "scriptGlobal": "pdfEmbed",
+    "packageNamespace": "pdf-embed",
+    "pages": [
+      "pdf-embed-settings"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@wordpress/build": "^0.26.0",
+    "@wordpress/data": "^11.2.0",
+    "@wordpress/eslint-plugin": "^28.2.0",
+    "@wordpress/prettier-config": "^5.2.0",
+    "@wordpress/scripts": "^37.2.0",
+    "eslint": "^10.15.0",
+    "npm-run-all": "^4.1.5",
+    "prettier": "npm:wp-prettier@^3.9.6",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "@wordpress/admin-ui": "^3.2.0",
+    "@wordpress/components": "^43.0.0",
+    "@wordpress/core-data": "^9.2.0",
+    "@wordpress/dataviews": "^22.0.0",
+    "@wordpress/element": "^10.2.0",
+    "@wordpress/i18n": "^7.2.0",
+    "@wordpress/icons": "^21.1.0",
+    "@wordpress/notices": "^6.2.0",
+    "@wordpress/route": "^0.24.0",
+    "@wordpress/ui": "^0.25.0",
+    "clsx": "^2.1.1",
+    "react": "^19.3.1"
+  }
 }
