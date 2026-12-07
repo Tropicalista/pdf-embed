@@ -63,7 +63,7 @@ addFilter(
 	withSpacingControl
 );
 
-const enableToolbarButtonOnBlocks = [ 'core/button' ];
+const enableToolbarButtonOnBlocks = [ 'core/button', 'generateblocks/button' ];
 
 function addAttributes( settings, name ) {
 	// Do nothing if it's another block than our defined ones.
