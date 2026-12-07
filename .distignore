@@ -4,6 +4,9 @@
 /.storybook
 /.playground
 /src
+/routes
+/blocks
+/languages
 
 .distignore
 .DS_Store
