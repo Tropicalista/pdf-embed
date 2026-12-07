@@ -8,7 +8,9 @@
     "build:blocks": "wp-scripts build --webpack-src-dir=blocks --output-path=build/blocks --webpack-copy-php",
     "dev": "npm-run-all --parallel dev:admin dev:blocks",
     "dev:admin": "wp-build --watch",
-    "dev:blocks": "wp-scripts start --webpack-src-dir=blocks --output-path=build/blocks --webpack-copy-php"
+    "dev:blocks": "wp-scripts start --webpack-src-dir=blocks --output-path=build/blocks --webpack-copy-php",
+    "packages-update": "wp-scripts packages-update",
+    "plugin-zip": "wp-scripts plugin-zip"
   },
   "wpPlugin": {
     "name": "pdf_embed",
@@ -44,5 +46,12 @@
     "@wordpress/ui": "^0.25.0",
     "clsx": "^2.1.1",
     "react": "^19.3.1"
-  }
+  },
+  "files": [
+    "build/**",
+    "vendor/**",
+    "pdf-embed.php",
+    "uninstall.php",
+    "readme.txt"
+  ]
 }
