@@ -65,8 +65,10 @@
             }
 
             .experiments-page__stars-link {
-                text-decoration: underline;
-                text-underline-offset: .2em;
+                color: white;
+                &:hover {
+                    color: whitesmoke;
+                }
             }
 
         }

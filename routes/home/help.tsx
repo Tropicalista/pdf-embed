@@ -52,8 +52,6 @@ export default function Help() {
 					</p>
 					<Link
 						href="https://wordpress.org/support/plugin/pdf-embed/reviews/#new-post"
-						variant="unstyled"
-						tone="neutral"
 						className="experiments-page__stars-link"
 						openInNewTab
 					>
