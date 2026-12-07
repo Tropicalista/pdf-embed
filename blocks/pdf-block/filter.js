@@ -57,17 +57,9 @@ const withSpacingControl = createHigherOrderComponent( ( BlockEdit ) => {
 	};
 }, 'withSpacingControl' );
 
-addFilter(
-	'editor.BlockEdit',
-	'extend-block-example/with-spacing-control',
-	withSpacingControl
-);
-
-const enableToolbarButtonOnBlocks = [ 'core/button', 'generateblocks/button' ];
-
 function addAttributes( settings, name ) {
 	// Do nothing if it's another block than our defined ones.
-	if ( ! enableToolbarButtonOnBlocks.includes( name ) ) {
+	if ( ! supportedBlocks.includes( name ) ) {
 		return settings;
 	}
 
@@ -110,4 +102,10 @@ addFilter(
 	'blocks.getSaveContent.extraProps',
 	'tropicalista/pdf-embed',
 	addClassName
+);
+
+addFilter(
+	'editor.BlockEdit',
+	'extend-block-example/with-spacing-control',
+	withSpacingControl
 );
