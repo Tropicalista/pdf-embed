@@ -25,6 +25,10 @@ scoper.inc.php
 Gruntfile.js
 config.json
 README.md
+tsconfig.json
+pnpm-workspace.yaml
+pnpm-lock.yaml
+pdf-embed.code-workspace
 
 *.zip
 *.psd
