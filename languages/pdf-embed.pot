@@ -1,15 +1,15 @@
-# Copyright (C) 2022 Formello
+# Copyright (C) 2026 Tropicalista
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Pdf Embed 0.1.8\n"
+"Project-Id-Version: Pdf Embed 0.7.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pdf-embed\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-02-16T10:58:13+01:00\n"
+"POT-Creation-Date: 2026-12-12T00:45:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: pdf-embed\n"
@@ -19,7 +19,7 @@ msgid "Pdf Embed"
 msgstr ""
 
 #. Plugin URI of the plugin
-msgid "https://formello.net/"
+msgid "https://www.francescopepe.com/"
 msgstr ""
 
 #. Description of the plugin
@@ -27,99 +27,211 @@ msgid "PDF embedded with official Adobe API."
 msgstr ""
 
 #. Author of the plugin
-msgid "Formello"
+msgid "Tropicalista"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "https://formello.net"
+msgid "https://www.francescopepe.com"
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:60
+#: pdf-embed.php:26
+#: pdf-embed.php:27
+#: blocks/pdf-block/edit.js:103
+#: build/blocks/pdf-block/index.js:3
+msgid "PDF Embed"
+msgstr ""
+
+#: pdf-embed.php:144
+#: blocks/pdf-block/edit.js:57
+#: build/blocks/pdf-block/index.js:3
 msgid "Settings"
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:62
+#: blocks/pdf-block/edit.js:39
+#: build/blocks/pdf-block/index.js:3
+msgid "global settings"
+msgstr ""
+
+#: blocks/pdf-block/edit.js:65
+#: build/blocks/pdf-block/index.js:3
+msgid "Use local settings."
+msgstr ""
+
+#: blocks/pdf-block/edit.js:80
+#: build/blocks/pdf-block/index.js:3
+msgid "Global"
+msgstr ""
+
+#: blocks/pdf-block/edit.js:84
+#: build/blocks/pdf-block/index.js:3
+msgid "Local"
+msgstr ""
+
+#: blocks/pdf-block/edit.js:99
+#: build/blocks/pdf-block/index.js:3
+msgid "Please insert a free api key to start using this block."
+msgstr ""
+
+#: blocks/pdf-block/filter.js:40
+#: build/blocks/pdf-block/index.js:3
+msgid "Open pdf in lightbox"
+msgstr ""
+
+#: blocks/pdf-block/key-input.js:92
+#: build/blocks/pdf-block/index.js:1
+msgid "Only admin can manage PDF Embed api key"
+msgstr ""
+
+#: blocks/pdf-block/key-input.js:100
+#: build/blocks/pdf-block/index.js:1
+#: build/blocks/pdf-block/index.js:3
 msgid "API Key"
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:66
-msgid "<p>Get your free API key on %s.</p>"
+#: blocks/pdf-block/key-input.js:102
+#: build/blocks/pdf-block/index.js:1
+#: build/blocks/pdf-block/index.js:3
+msgid "Get your free API key on <a>Adobe Official site</a>."
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:75
-msgid "Embed mode"
+#: blocks/pdf-block/viewer.js:155
+#: build/blocks/pdf-block/index.js:1
+msgid "Upload a PDF file, pick one from your media library, or add one with a URL."
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:78
-msgid "Default"
+#. translators: accessibility text appended to link text
+#: build/blocks/pdf-block/index.js:3
+msgid "Please insert a valid API key."
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:79
-msgid "Sized Container"
+#: build/blocks/pdf-block/index.js:3
+msgid "This key is not valid for this domain."
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:80
-msgid "Inline"
+#: build/blocks/pdf-block/index.js:3
+msgid "Embed Mode"
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:85
-msgid "Show Download PDF"
+#: build/blocks/pdf-block/index.js:3
+msgid "Renders the PDF viewer into the full height and width of the parent element."
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:90
-msgid "Show Print PDF"
+#: build/blocks/pdf-block/index.js:3
+msgid "The sized container mode displays PDFs in a boxed container with landscape orientation."
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:95
-msgid "Show FullScreen Mode"
+#: build/blocks/pdf-block/index.js:3
+msgid "All PDF pages rendered in line within a web page."
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:100
-msgid "Page Controls Docked"
+#: build/blocks/pdf-block/index.js:3
+msgid "Set the embed mode."
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:105
-msgid "Show Annotation Tools"
+#: build/blocks/pdf-block/index.js:3
+msgid "This mode displays only a single document page at a time and doesn't show any adjoining page."
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:110
-msgid "Enable Form Filling"
+#: build/blocks/pdf-block/index.js:3
+msgid "Expands the page horizontally to the full width of the document pane."
 msgstr ""
 
-#: build/index.js:1
-#: src/settings.js:118
-msgid "Height"
+#: build/blocks/pdf-block/index.js:3
+msgid "Displays the entire page in the current view pane."
 msgstr ""
 
-#: build/index.js:1
-#: src/edit.js:112
-msgid "<p>Please insert a <b>free api Key</b> in the settings panel on the right. Get your free API key on %s.</p>"
+#: build/blocks/pdf-block/index.js:3
+msgid "Displays two pages of the PDF side by side in the current view pane."
 msgstr ""
 
-#: build/index.js:1
-#: src/edit.js:117
-msgid "Missing key"
+#: build/blocks/pdf-block/index.js:3
+msgid "Displays two pages of the PDF side by side where the entire two pages are displayed in the current view pane."
 msgstr ""
 
-#: block.json
+#: build/blocks/pdf-block/index.js:3
+msgid "This mode displays all the document pages one after the other and users can easily navigate through the pages by scrolling up or down."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "Set this to false to hide the zoom-in and zoom-out options available in the right-hand panel. This configuration will work for full window and lightbox embed modes."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "If true, tools such as add text, sticky note, highlight, and so on appear in the quick tools menu on the left-hand side in full window embed mode."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "By default, the full screen toggle appears in the bottom toolbar in sized container embed mode. Set this to false to hide the full screen toggle."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "If true, form filling is enabled and users can edit fields in full window embed mode."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "If true, PDF can be downloaded in all embed modes. Set this to false to disable PDF download."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "If true, PDF can be printed in all embed modes. Set this to false to disable PDF printing."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "Configure the top bar close button."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "Page thumbnails are available by default in full window and lightbox embed modes. Set this to false if you want to hide the thumbnails from the right-hand panel."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "PDF bookmarks are available by default in full window and lightbox embed modes. Set this to false if you want to hide the bookmarks from the right-hand panel."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "Enable linearization to optimize PDFs for faster viewing."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "Set this to true to add, update and delete PDF annotations programmatically in full window embed mode."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "This configuration is used with enableAnnotationAPIs to access existing PDF annotations."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "Set this to true to perform search operation in the PDF programmatically."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "Set this to true to show the save button in disabled state even when there are no changes to be saved to the PDF."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "With this configuration, website developers have the flexibility to control if the PDF should take focus when it is rendered."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "Set this to false to hide the full-screen option available in the right-hand panel. This configuration will work for full window and lightbox embed modes."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "This is deprecated in full window and lightbox embed modes."
+msgstr ""
+
+#: build/blocks/pdf-block/index.js:3
+msgid "Add your measurement id (G-XXXXXXX) to track pdf events in Google Analytics."
+msgstr ""
+
+#: blocks/pdf-block/block.json
+#: build/blocks/pdf-block/block.json
 msgctxt "block title"
 msgid "Embed Pdf"
 msgstr ""
 
-#: block.json
+#: blocks/pdf-block/block.json
+#: build/blocks/pdf-block/block.json
 msgctxt "block description"
 msgid "PDF embedder with official Adobe Embed API."
 msgstr ""

@@ -1,0 +1,334 @@
+# Copyright (C) 2026 Tropicalista
+# This file is distributed under the GPL2.
+msgid ""
+msgstr ""
+"Project-Id-Version: Pdf Embed 0.7.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pdf-embed\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T17:27:25+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.6.0\n"
+"X-Domain: pdf-embed\n"
+
+#. Plugin Name of the plugin
+msgid "Pdf Embed"
+msgstr "Incorporamento PDF"
+
+#. Plugin URI of the plugin
+msgid "https://www.francescopepe.com/"
+msgstr "https://www.francescopepe.com/"
+
+#. Description of the plugin
+msgid "PDF embedded with official Adobe API."
+msgstr "PDF incorporato tramite l'API ufficiale di Adobe."
+
+#. Author of the plugin
+msgid "Tropicalista"
+msgstr "Tropicalista"
+
+#. Author URI of the plugin
+msgid "https://www.francescopepe.com"
+msgstr "https://www.francescopepe.com"
+
+#: pdf-embed.php:26
+#: pdf-embed.php:27
+#: blocks/pdf-block/edit.js:104
+#: build/blocks/pdf-block/index.js:3
+msgid "PDF Embed"
+msgstr "Incorporamento PDF"
+
+#: pdf-embed.php:144
+#: blocks/pdf-block/edit.js:58
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38610
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: blocks/pdf-block/edit.js:40
+#: build/blocks/pdf-block/index.js:3
+msgid "global settings"
+msgstr "impostazioni globali"
+
+#: blocks/pdf-block/edit.js:66
+#: build/blocks/pdf-block/index.js:3
+msgid "Use local settings."
+msgstr "Usa le impostazioni locali."
+
+#: blocks/pdf-block/edit.js:81
+#: build/blocks/pdf-block/index.js:3
+msgid "Global"
+msgstr "Globale"
+
+#: blocks/pdf-block/edit.js:85
+#: build/blocks/pdf-block/index.js:3
+msgid "Local"
+msgstr "Locale"
+
+#: blocks/pdf-block/edit.js:100
+#: build/blocks/pdf-block/index.js:3
+msgid "Please insert a free api key to start using this block."
+msgstr "Inserisci una chiave API gratuita per iniziare a usare questo blocco."
+
+#: blocks/pdf-block/filter.js:40
+#: build/blocks/pdf-block/index.js:3
+msgid "Open pdf in lightbox"
+msgstr "Apri il PDF in una lightbox"
+
+#: blocks/pdf-block/key-input.js:92
+#: build/blocks/pdf-block/index.js:1
+msgid "Only admin can manage PDF Embed api key"
+msgstr "Solo un amministratore può gestire la chiave API di PDF Embed"
+
+#: blocks/pdf-block/key-input.js:100
+#: build/blocks/pdf-block/index.js:1
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38030
+msgid "API Key"
+msgstr "Chiave API"
+
+#: blocks/pdf-block/key-input.js:102
+#: build/blocks/pdf-block/index.js:1
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38032
+msgid "Get your free API key on <a>Adobe Official site</a>."
+msgstr "Ottieni la tua chiave API gratuita sul <a>sito ufficiale di Adobe</a>."
+
+#: blocks/pdf-block/viewer.js:155
+#: build/blocks/pdf-block/index.js:1
+msgid "Upload a PDF file, pick one from your media library, or add one with a URL."
+msgstr "Carica un file PDF, scegline uno dalla libreria multimediale oppure aggiungilo tramite URL."
+
+#. translators: accessibility text appended to link text
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:37996
+msgid "Please insert a valid API key."
+msgstr "Inserisci una chiave API valida."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38016
+#: build/routes/home/content.js:38020
+msgid "This key is not valid for this domain."
+msgstr "Questa chiave non è valida per questo dominio."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38051
+msgid "Embed Mode"
+msgstr "Modalità di incorporamento"
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38057
+msgid "Renders the PDF viewer into the full height and width of the parent element."
+msgstr "Visualizza il lettore PDF a tutta altezza e larghezza dell'elemento contenitore."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38065
+msgid "The sized container mode displays PDFs in a boxed container with landscape orientation."
+msgstr "La modalità a contenitore dimensionato mostra i PDF in un riquadro con orientamento orizzontale."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38073
+msgid "All PDF pages rendered in line within a web page."
+msgstr "Visualizza tutte le pagine del PDF in sequenza all'interno di una pagina web."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38100
+#: build/routes/home/content.js:38182
+msgid "Set the embed mode."
+msgstr "Imposta la modalità di incorporamento."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38115
+msgid "This mode displays only a single document page at a time and doesn't show any adjoining page."
+msgstr "Questa modalità mostra una sola pagina del documento alla volta, senza le pagine adiacenti."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38123
+msgid "Expands the page horizontally to the full width of the document pane."
+msgstr "Adatta la pagina in orizzontale all'intera larghezza del riquadro del documento."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38131
+msgid "Displays the entire page in the current view pane."
+msgstr "Mostra l'intera pagina nel riquadro di visualizzazione corrente."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38139
+msgid "Displays two pages of the PDF side by side in the current view pane."
+msgstr "Mostra due pagine del PDF affiancate nel riquadro di visualizzazione corrente."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38147
+msgid "Displays two pages of the PDF side by side where the entire two pages are displayed in the current view pane."
+msgstr "Mostra due pagine del PDF affiancate, adattandole entrambe al riquadro di visualizzazione corrente."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38155
+msgid "This mode displays all the document pages one after the other and users can easily navigate through the pages by scrolling up or down."
+msgstr "Questa modalità mostra tutte le pagine del documento una dopo l'altra. Gli utenti possono spostarsi facilmente tra le pagine scorrendo verso l'alto o verso il basso."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38192
+msgid "Set this to false to hide the zoom-in and zoom-out options available in the right-hand panel. This configuration will work for full window and lightbox embed modes."
+msgstr "Imposta su false per nascondere le opzioni di zoom disponibili nel pannello a destra. Questa configurazione è valida per le modalità di incorporamento a finestra intera e lightbox."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38202
+msgid "If true, tools such as add text, sticky note, highlight, and so on appear in the quick tools menu on the left-hand side in full window embed mode."
+msgstr "Se impostato su true, strumenti come l'aggiunta di testo, le note adesive e l'evidenziazione compaiono nel menu degli strumenti rapidi a sinistra, nella modalità di incorporamento a finestra intera."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38212
+msgid "By default, the full screen toggle appears in the bottom toolbar in sized container embed mode. Set this to false to hide the full screen toggle."
+msgstr "Per impostazione predefinita, il comando per passare a schermo intero compare nella barra degli strumenti in basso nella modalità di incorporamento a contenitore dimensionato. Imposta su false per nasconderlo."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38222
+msgid "If true, form filling is enabled and users can edit fields in full window embed mode."
+msgstr "Se impostato su true, la compilazione dei moduli è abilitata e gli utenti possono modificare i campi nella modalità di incorporamento a finestra intera."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38232
+msgid "If true, PDF can be downloaded in all embed modes. Set this to false to disable PDF download."
+msgstr "Se impostato su true, il PDF può essere scaricato in tutte le modalità di incorporamento. Imposta su false per disabilitare il download del PDF."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38242
+msgid "If true, PDF can be printed in all embed modes. Set this to false to disable PDF printing."
+msgstr "Se impostato su true, il PDF può essere stampato in tutte le modalità di incorporamento. Imposta su false per disabilitare la stampa del PDF."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38252
+msgid "Configure the top bar close button."
+msgstr "Configura il pulsante di chiusura nella barra superiore."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38272
+msgid "Page thumbnails are available by default in full window and lightbox embed modes. Set this to false if you want to hide the thumbnails from the right-hand panel."
+msgstr "Le miniature delle pagine sono disponibili per impostazione predefinita nelle modalità di incorporamento a finestra intera e lightbox. Imposta su false per nasconderle dal pannello a destra."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38282
+msgid "PDF bookmarks are available by default in full window and lightbox embed modes. Set this to false if you want to hide the bookmarks from the right-hand panel."
+msgstr "I segnalibri PDF sono disponibili per impostazione predefinita nelle modalità di incorporamento a finestra intera e lightbox. Imposta su false per nasconderli dal pannello a destra."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38292
+msgid "Enable linearization to optimize PDFs for faster viewing."
+msgstr "Abilita la linearizzazione per ottimizzare i PDF e visualizzarli più rapidamente."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38302
+msgid "Set this to true to add, update and delete PDF annotations programmatically in full window embed mode."
+msgstr "Imposta su true per aggiungere, aggiornare ed eliminare le annotazioni PDF tramite codice nella modalità di incorporamento a finestra intera."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38312
+msgid "This configuration is used with enableAnnotationAPIs to access existing PDF annotations."
+msgstr "Questa configurazione si usa insieme a enableAnnotationAPIs per accedere alle annotazioni PDF esistenti."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38322
+msgid "Set this to true to perform search operation in the PDF programmatically."
+msgstr "Imposta su true per eseguire ricerche nel PDF tramite codice."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38332
+msgid "Set this to true to show the save button in disabled state even when there are no changes to be saved to the PDF."
+msgstr "Imposta su true per mostrare il pulsante Salva disattivato anche quando non ci sono modifiche da salvare nel PDF."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38342
+msgid "With this configuration, website developers have the flexibility to control if the PDF should take focus when it is rendered."
+msgstr "Questa configurazione consente agli sviluppatori web di decidere se il PDF deve ricevere il focus al momento della visualizzazione."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38352
+msgid "Set this to false to hide the full-screen option available in the right-hand panel. This configuration will work for full window and lightbox embed modes."
+msgstr "Imposta su false per nascondere l'opzione a schermo intero disponibile nel pannello a destra. Questa configurazione è valida per le modalità di incorporamento a finestra intera e lightbox."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38362
+msgid "This is deprecated in full window and lightbox embed modes."
+msgstr "Questa opzione è deprecata nelle modalità di incorporamento a finestra intera e lightbox."
+
+#: build/blocks/pdf-block/index.js:3
+#: build/routes/home/content.js:38375
+msgid "Add your measurement id (G-XXXXXXX) to track pdf events in Google Analytics."
+msgstr "Aggiungi il tuo ID misurazione (G-XXXXXXX) per monitorare gli eventi PDF in Google Analytics."
+
+#: build/routes/home/content.js:38405
+msgid "Settings reset successfully."
+msgstr "Impostazioni ripristinate correttamente."
+
+#: build/routes/home/content.js:38421
+#: build/routes/home/content.js:38429
+msgid "Reset settings"
+msgstr "Ripristina impostazioni"
+
+#: build/routes/home/content.js:38431
+msgid "Are you sure you want to reset the settings?"
+msgstr "Vuoi davvero ripristinare le impostazioni?"
+
+#: build/routes/home/content.js:38446
+msgid "Need help?"
+msgstr "Hai bisogno di aiuto?"
+
+#: build/routes/home/content.js:38448
+msgid "Detailed documentation is available on the plugin website."
+msgstr "La documentazione dettagliata è disponibile sul sito web del plugin."
+
+#: build/routes/home/content.js:38452
+msgid "Documentation"
+msgstr "Documentazione"
+
+#: build/routes/home/content.js:38453
+msgid "We would love to help you out if you need any help."
+msgstr "Saremo felici di aiutarti se ne hai bisogno."
+
+#: build/routes/home/content.js:38462
+msgid "Ask a question"
+msgstr "Fai una domanda"
+
+#: build/routes/home/content.js:38468
+msgid "Do you like the plugin?"
+msgstr "Ti piace il plugin?"
+
+#: build/routes/home/content.js:38470
+msgid "If you like PDF Embed plugin you can share a review to help us and spread some love!"
+msgstr "Se ti piace il plugin PDF Embed, lascia una recensione per aiutarci e dimostrarci il tuo supporto!"
+
+#: build/routes/home/content.js:38480
+msgid "Rate 5 stars!"
+msgstr "Lascia 5 stelle!"
+
+#: build/routes/home/content.js:38567
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+#: build/routes/home/content.js:38611
+msgid "Here you can set the global settings that will be available for all Pdf Embed blocks sitewide. This settings are also valid for lightbox."
+msgstr "Qui puoi configurare le impostazioni globali, disponibili per tutti i blocchi Pdf Embed del sito. Queste impostazioni sono valide anche per la lightbox."
+
+#: build/routes/home/content.js:38624
+msgid "Save"
+msgstr "Salva"
+
+#: build/routes/home/content.js:38636
+msgid "Global PDF Settings"
+msgstr "Impostazioni PDF globali"
+
+#: blocks/pdf-block/block.json
+#: build/blocks/pdf-block/block.json
+msgctxt "block title"
+msgid "Embed Pdf"
+msgstr "Incorpora Pdf"
+
+#: blocks/pdf-block/block.json
+#: build/blocks/pdf-block/block.json
+msgctxt "block description"
+msgid "PDF embedder with official Adobe Embed API."
+msgstr "Plugin per incorporare PDF con l’API ufficiale Adobe Embed."

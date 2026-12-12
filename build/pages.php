@@ -6,6 +6,10 @@
  * @package pdf_embed
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 foreach ( [
 	__DIR__ . '/pages/pdf-embed-settings/page.php',
 	__DIR__ . '/pages/pdf-embed-settings/page-wp-admin.php',

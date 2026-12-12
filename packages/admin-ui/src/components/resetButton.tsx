@@ -3,7 +3,7 @@ import { useDispatch, useSelect } from '@wordpress/data';
 import { AlertDialog, Button } from '@wordpress/ui';
 import { store as noticesStore } from '@wordpress/notices';
 import { store as coreDataStore } from '@wordpress/core-data';
-import './style.scss';
+import styles from './style.module.css';
 
 function ResetButton() {
 	const { isSaving } = useSelect(

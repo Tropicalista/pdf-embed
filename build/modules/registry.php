@@ -6,6 +6,10 @@
  * @package pdf_embed
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 return array(
 
 );

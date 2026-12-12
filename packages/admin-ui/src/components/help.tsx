@@ -1,11 +1,12 @@
 import { Card, Stack, Link } from '@wordpress/ui';
+import styles from './style.module.css';
 
 import { __ } from '@wordpress/i18n';
 
 export default function Help() {
 	return (
-		<Stack direction="column" gap="lg" className="ads-container">
-			<Card.Root className="ads-container__help">
+		<Stack direction="column" gap="lg" className={ styles.adsContainer }>
+			<Card.Root>
 				<Card.Header>
 					<Card.Title>{ __( 'Need help?', 'pdf-embed' ) }</Card.Title>
 				</Card.Header>
@@ -36,7 +37,7 @@ export default function Help() {
 					</Link>
 				</Card.Content>
 			</Card.Root>
-			<Card.Root className="box">
+			<Card.Root className={ styles.box }>
 				<Card.Header>
 					<Card.Title>
 						{ __( 'Do you like the plugin?', 'pdf-embed' ) }
@@ -52,7 +53,7 @@ export default function Help() {
 					</p>
 					<Link
 						href="https://wordpress.org/support/plugin/pdf-embed/reviews/#new-post"
-						className="experiments-page__stars-link"
+						className={ styles.starsLink }
 						openInNewTab
 					>
 						{ __( 'Rate 5 stars!', 'pdf-embed' ) }

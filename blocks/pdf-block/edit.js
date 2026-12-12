@@ -13,7 +13,6 @@ import { KeyInput } from './key-input';
 import { Viewer } from './viewer';
 import { Settings } from './settings.js';
 import { useEntityProp } from '@wordpress/core-data';
-import { SelectControl } from '@wordpress/ui';
 
 export const MIN_PREVIEW_HEIGHT = 200;
 export const MAX_PREVIEW_HEIGHT = 2000;

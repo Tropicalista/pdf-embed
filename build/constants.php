@@ -8,7 +8,12 @@
  * @package pdf_embed
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 return array(
-	'version' => ',',
-	'build_url' => plugin_dir_url( __FILE__ ),
+	'version'          => ',',
+	'build_url'        => plugin_dir_url( __FILE__ ),
+	'has_debug_assets' => false,
 );

@@ -1,0 +1,7 @@
+{
+  "name": "@pdf-embed/admin-ui",
+  "version": "1.0.0",
+  "private": true,
+  "wpModule": true,
+  "main": "src/index.tsx"
+}
