@@ -2,7 +2,7 @@
 Contributors:      tropicalista
 Tags:              pdf embedder, embed pdf, pdf embed api, pdf block, block
 Tested up to:      7.2
-Stable tag:        0.7.1
+Stable tag:        0.7.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 7.0
@@ -78,6 +78,10 @@ Yes you will need a free [Adobe PDF Embed API](https://developer.adobe.com/docum
 5. Pdf block controls
 
 == Changelog ==
+
+= 0.7.2 =
+Fix WP 7.2 clash of css class of bundled @wordpress/* modules
+Attempt to fix glotpress including translations of bundled modules
 
 = 0.7.1 =
 Fix WP 7.2 version compatibility
