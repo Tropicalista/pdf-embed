@@ -30,7 +30,7 @@ function Settings( { title, subtitle, optionName='pdf_embed', form, fields, logo
 		hasResolved,
 		edit,
 		save,
-	} = useEntityRecord< Record< string, any > >( 'root', 'site', undefined );
+	} = useEntityRecord< Record< string, any > >( 'root', 'site', undefined as unknown as string );
 
 	const isSaving = useSelect(
 		( select ) =>
