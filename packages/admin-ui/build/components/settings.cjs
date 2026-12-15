@@ -154,7 +154,7 @@ var style_module_default = {
 // packages/admin-ui/src/components/settings.tsx
 function Settings({ title, subtitle, optionName = "pdf_embed", form, fields, logo }) {
 	const containerRef = (0, _wordpress_element.useRef)(null);
-	const { record, editedRecord, hasEdits, hasResolved, edit, save } = (0, _wordpress_core_data.useEntityRecord)("root", "site", "");
+	const { record, editedRecord, hasEdits, hasResolved, edit, save } = (0, _wordpress_core_data.useEntityRecord)("root", "site", optionName);
 	const isSaving = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).isSavingEntityRecord("root", "site", void 0), []);
 	const settings = editedRecord?.[optionName] ?? {};
 	const { createNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
