@@ -15,5 +15,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 return array(
 	'version'          => ',',
 	'build_url'        => plugin_dir_url( __FILE__ ),
-	'has_debug_assets' => false,
+	'has_debug_assets' => true,
 );

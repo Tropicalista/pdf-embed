@@ -1,4 +1,4 @@
-import { fields } from '@pdf-embed/admin-ui';
+import { fields } from '../../routes/home/constants';
 import { SwitchControl, SelectControl, Stack } from '@wordpress/ui';
 import { Fragment } from 'react';
 

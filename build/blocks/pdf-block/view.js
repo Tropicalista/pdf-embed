@@ -1,2 +1,108 @@
-(()=>{const e=document.createElement("script");function o(e){e.target.href&&new window.AdobeDC.View({clientId:pdfEmbed.apiKey}).previewFile({content:{location:{url:e.target.href}},metaData:{fileName:new URL(e.target.href).pathname.split("/").pop(),id:e.target.href}},{...pdfEmbed,embedMode:"LIGHT_BOX"})}e.src="https://acrobatservices.adobe.com/view-sdk/viewer.js",document.head.appendChild(e),document.addEventListener("adobe_dc_view_sdk.ready",function(){const e=document.querySelectorAll(".wp-block-tropicalista-pdfembed"),n=window.navigator.language||window.navigator.userLanguage;for(let o=0;o<e.length;o++){const{config:t,...a}=e[o].dataset,l={...pdfEmbed,...a,...t?JSON.parse(t):void 0};new window.AdobeDC.View({clientId:pdfEmbed.apiKey,divId:e[o].id,locale:n,measurementId:l.measurementId}).previewFile({content:{location:{url:l.mediaUrl}},metaData:{fileName:l.fileName}},{embedMode:l.embedMode??"FULL_WINDOW",defaultViewMode:l.defaultViewMode??"FIT_PAGE",dockPageControls:Boolean(l.dockPageControls),showDownloadPDF:Boolean(l.showDownloadPDF),showPrintPDF:Boolean(l.showPrintPDF),showPageControls:Boolean(l.showPageControls),showZoomControl:Boolean(l.showZoomControl),showFullScreen:Boolean(l.showFullScreen),showThumbnails:Boolean(l.showThumbnails),showBookmarks:Boolean(l.showBookmarks),showAnnotationTools:Boolean(l.showAnnotationTools),enableTextSelection:Boolean(l.enableTextSelection),enableFormFilling:Boolean(l.enableFormFilling),enableLinearization:Boolean(l.enableLinearization),exitPDFViewerType:l.exitPDFViewerType??"CLOSE"}).then(e=>{e.getAPIs().then(e=>{e.enableTextSelection(Boolean(l.enableTextSelection)),l.goTo&&e.gotoLocation(l.goTo)})})}const t=document.querySelectorAll(".embedPdf>a, a.embedPdf");for(let e=0;e<t.length;e++)t[e].onclick=function(e){"pdf"===e.target.href.split(/[#?]/)[0].split(".").pop().trim()&&(e.preventDefault(),o(e))}})})();
+/******/ (() => { // webpackBootstrap
+/*!**********************************!*\
+  !*** ./blocks/pdf-block/view.js ***!
+  \**********************************/
+const script = document.createElement('script');
+script.src = 'https://acrobatservices.adobe.com/view-sdk/viewer.js';
+document.head.appendChild(script);
+document.addEventListener('adobe_dc_view_sdk.ready', function () {
+  const elms = document.querySelectorAll('.wp-block-tropicalista-pdfembed');
+  const userLang = window.navigator.language || window.navigator.userLanguage;
+  for (let i = 0; i < elms.length; i++) {
+    const {
+      config,
+      ...rest
+    } = elms[i].dataset;
+    const embedConfig = {
+      ...pdfEmbed,
+      ...rest,
+      ...(config ? JSON.parse(config) : undefined)
+    };
+    const adobeDCView = new window.AdobeDC.View({
+      clientId: pdfEmbed.apiKey,
+      divId: elms[i].id,
+      locale: userLang,
+      measurementId: embedConfig.measurementId
+    });
+    const previewFilePromise = adobeDCView.previewFile({
+      content: {
+        location: {
+          url: embedConfig.mediaUrl
+        }
+      },
+      metaData: {
+        fileName: embedConfig.fileName
+      }
+    }, {
+      embedMode: embedConfig.embedMode ?? 'FULL_WINDOW',
+      defaultViewMode: embedConfig.defaultViewMode ?? 'FIT_PAGE',
+      dockPageControls: Boolean(embedConfig.dockPageControls),
+      showDownloadPDF: Boolean(embedConfig.showDownloadPDF),
+      showPrintPDF: Boolean(embedConfig.showPrintPDF),
+      showPageControls: Boolean(embedConfig.showPageControls),
+      showZoomControl: Boolean(embedConfig.showZoomControl),
+      showFullScreen: Boolean(embedConfig.showFullScreen),
+      showThumbnails: Boolean(embedConfig.showThumbnails),
+      showBookmarks: Boolean(embedConfig.showBookmarks),
+      showAnnotationTools: Boolean(embedConfig.showAnnotationTools),
+      enableTextSelection: Boolean(embedConfig.enableTextSelection),
+      enableFormFilling: Boolean(embedConfig.enableFormFilling),
+      enableLinearization: Boolean(embedConfig.enableLinearization),
+      exitPDFViewerType: embedConfig.exitPDFViewerType ?? 'CLOSE'
+    });
+    previewFilePromise.then(adobeViewer => {
+      adobeViewer.getAPIs().then(apis => {
+        apis.enableTextSelection(Boolean(embedConfig.enableTextSelection));
+        if (embedConfig.goTo) {
+          apis.gotoLocation(embedConfig.goTo);
+        }
+      });
+    });
+  }
+  const buttons = document.querySelectorAll('.embedPdf>a, a.embedPdf');
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function (e) {
+      const ext = e.target.href.split(/[#?]/)[0].split('.').pop().trim();
+      if ('pdf' === ext) {
+        e.preventDefault();
+        previewFile(e);
+      }
+    };
+  }
+});
+
+/* Function to render the file using PDF Embed API. */
+function previewFile(e) {
+  if (!e.target.href) {
+    return;
+  }
+
+  /* Initialize the AdobeDC View object */
+  const adobeDCView = new window.AdobeDC.View({
+    /* Pass your registered client id */
+    clientId: pdfEmbed.apiKey
+  });
+
+  /* Invoke the file preview API on Adobe DC View object */
+  adobeDCView.previewFile({
+    /* Pass information on how to access the file */
+    content: {
+      /* Location of file where it is hosted */
+      location: {
+        url: e.target.href
+      }
+    },
+    /* Pass meta data of file */
+    metaData: {
+      /* file name */
+      fileName: new URL(e.target.href).pathname.split('/').pop(),
+      id: e.target.href
+    }
+  }, {
+    ...pdfEmbed,
+    embedMode: 'LIGHT_BOX'
+  });
+}
+/******/ })()
+;
 //# sourceMappingURL=view.js.map

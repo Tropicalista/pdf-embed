@@ -29,6 +29,7 @@ tsconfig.json
 pnpm-workspace.yaml
 pnpm-lock.yaml
 pdf-embed.code-workspace
+global.d.ts
 
 *.zip
 *.psd

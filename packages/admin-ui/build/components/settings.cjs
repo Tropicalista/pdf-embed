@@ -34,13 +34,10 @@ let _wordpress_notices = require("@wordpress/notices");
 let _wordpress_data = require("@wordpress/data");
 let _wordpress_ui = require("@wordpress/ui");
 let _wordpress_dataviews = require("@wordpress/dataviews");
-let __constants_tsx = require("./constants.cjs");
 let __resetButton_tsx = require("./resetButton.cjs");
 let __help_tsx = require("./help.cjs");
 let react_jsx_runtime = require("react/jsx-runtime");
 __help_tsx = __toESM(__help_tsx);
-// assets/logo.svg
-var logo_default = "data:image/svg+xml,<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>%0D%0A<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->%0D%0A<svg version=\"1.1\" id=\"Layer_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" %0D%0A%09 viewBox=\"0 0 309.267 309.267\" xml:space=\"preserve\">%0D%0A<g>%0D%0A%09<path style=\"fill:%23E2574C;\" d=\"M38.658,0h164.23l87.049,86.711v203.227c0,10.679-8.659,19.329-19.329,19.329H38.658%0D%0A%09%09c-10.67,0-19.329-8.65-19.329-19.329V19.329C19.329,8.65,27.989,0,38.658,0z\"/>%0D%0A%09<path style=\"fill:%23B53629;\" d=\"M289.658,86.981h-67.372c-10.67,0-19.329-8.659-19.329-19.329V0.193L289.658,86.981z\"/>%0D%0A%09<path style=\"fill:%23FFFFFF;\" d=\"M217.434,146.544c3.238,0,4.823-2.822,4.823-5.557c0-2.832-1.653-5.567-4.823-5.567h-18.44%0D%0A%09%09c-3.605,0-5.615,2.986-5.615,6.282v45.317c0,4.04,2.3,6.282,5.412,6.282c3.093,0,5.403-2.242,5.403-6.282v-12.438h11.153%0D%0A%09%09c3.46,0,5.19-2.832,5.19-5.644c0-2.754-1.73-5.49-5.19-5.49h-11.153v-16.903C204.194,146.544,217.434,146.544,217.434,146.544z%0D%0A%09%09 M155.107,135.42h-13.492c-3.663,0-6.263,2.513-6.263,6.243v45.395c0,4.629,3.74,6.079,6.417,6.079h14.159%0D%0A%09%09c16.758,0,27.824-11.027,27.824-28.047C183.743,147.095,173.325,135.42,155.107,135.42z M155.755,181.946h-8.225v-35.334h7.413%0D%0A%09%09c11.221,0,16.101,7.529,16.101,17.918C171.044,174.253,166.25,181.946,155.755,181.946z M106.33,135.42H92.964%0D%0A%09%09c-3.779,0-5.886,2.493-5.886,6.282v45.317c0,4.04,2.416,6.282,5.663,6.282s5.663-2.242,5.663-6.282v-13.231h8.379%0D%0A%09%09c10.341,0,18.875-7.326,18.875-19.107C125.659,143.152,117.425,135.42,106.33,135.42z M106.108,163.158h-7.703v-17.097h7.703%0D%0A%09%09c4.755,0,7.78,3.711,7.78,8.553C113.878,159.447,110.863,163.158,106.108,163.158z\"/>%0D%0A</g>%0D%0A</svg>";
 // node_modules/.pnpm/@wordpress+style-runtime@0.17.0/node_modules/@wordpress/style-runtime/src/index.ts
 const STYLE_HASH_ATTRIBUTE = "data-wp-hash";
 /**
@@ -155,38 +152,7 @@ var style_module_default = {
 	"starsLink": "_83f7b65da2f4a069__starsLink"
 };
 // packages/admin-ui/src/components/settings.tsx
-const form = {
-	fields: [
-		"apiKey",
-		"embedMode",
-		"showZoomControl",
-		"showAnnotationTools",
-		"showFullScreen",
-		"defaultViewMode",
-		"height",
-		"enableFormFilling",
-		"showDownloadPDF",
-		"showPrintPDF",
-		"exitPDFViewerType",
-		"showThumbnails",
-		"showBookmarks",
-		"enableLinearization",
-		"enableAnnotationAPIs",
-		"includePDFAnnotations",
-		"enableSearchAPIs",
-		"enableTextSelection",
-		"showDisabledSaveButton",
-		"focusOnRendering",
-		"showFullScreenViewButton",
-		"dockPageControls",
-		"measurementId"
-	],
-	layout: {
-		labelPosition: void 0,
-		type: "regular"
-	}
-};
-function Settings({ name = "pdf_embed" }) {
+function Settings({ name = "pdf_embed", form, fields, logo }) {
 	const [settings] = (0, _wordpress_core_data.useEntityProp)("root", "site", name);
 	const containerRef = (0, _wordpress_element.useRef)(null);
 	const { isSaving, hasEdits, hasResolved } = (0, _wordpress_data.useSelect)((select) => ({
@@ -202,7 +168,7 @@ function Settings({ name = "pdf_embed" }) {
 			...edits
 		} });
 	};
-	const { validity, isValid } = (0, _wordpress_dataviews.useFormValidity)(settings || {}, __constants_tsx.fields, form);
+	const { validity, isValid } = (0, _wordpress_dataviews.useFormValidity)(settings || {}, fields, form);
 	const saveSettings = async () => {
 		if (!containerRef.current?.checkValidity()) return;
 		try {
@@ -232,7 +198,7 @@ function Settings({ name = "pdf_embed" }) {
 		title: (0, _wordpress_i18n.__)("Settings", "pdf-embed"),
 		subTitle: (0, _wordpress_i18n.__)("Here you can set the global settings that will be available for all Pdf Embed blocks sitewide. This settings are also valid for lightbox.", "pdf-embed"),
 		visual: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("img", {
-			src: logo_default,
+			src: logo,
 			alt: "PDF Embed"
 		}),
 		actions: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Button, {
@@ -263,7 +229,7 @@ function Settings({ name = "pdf_embed" }) {
 						}),
 						children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_dataviews.DataForm, {
 							data: settings,
-							fields: __constants_tsx.fields,
+							fields,
 							form,
 							validity,
 							onChange: (edits) => handleChange(edits)

@@ -5,48 +5,20 @@ import { store as coreDataStore, useEntityProp } from '@wordpress/core-data';
 import { store as noticesStore } from '@wordpress/notices';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { Card, Spinner, Stack, Button } from '@wordpress/ui';
-import { DataForm, useFormValidity } from '@wordpress/dataviews';
-import { database } from '@wordpress/icons';
-// @ts-expect-error SVG assets are resolved by the build tool.
-import logo from '../../../../assets/logo.svg';
+import { DataForm, useFormValidity, type Form, type Field } from '@wordpress/dataviews';
 import styles from './style.module.css';
-import { fields } from './constants';
 import { ResetButton } from './resetButton';
 import Help from './help';
 
-const form = {
-	fields: [
-		'apiKey',
-		'embedMode',
-		'showZoomControl',
-		'showAnnotationTools',
-		'showFullScreen',
-		'defaultViewMode',
-		'height',
-		'enableFormFilling',
-		'showDownloadPDF',
-		'showPrintPDF',
-		'exitPDFViewerType',
-		'showThumbnails',
-		'showBookmarks',
-		'enableLinearization',
-		'enableAnnotationAPIs',
-		'includePDFAnnotations',
-		'enableSearchAPIs',
-		'enableTextSelection',
-		'showDisabledSaveButton',
-		'focusOnRendering',
-		'showFullScreenViewButton',
-		'dockPageControls',
-		'measurementId',
-	],
-	layout: {
-		labelPosition: undefined,
-		type: 'regular' as const,
-	},
-};
+// 1. Definisci il contratto delle props
+interface SettingsProps {
+  name: string;
+  form: Form;
+  fields: Field<any>[];
+  logo: string;
+}
 
-function Settings( { name='pdf_embed' }: { name: string } ) {
+function Settings( { name='pdf_embed', form, fields, logo }: SettingsProps ) {
 	const [ settings ] = useEntityProp( 'root', 'site', name );
 	const containerRef = useRef< HTMLFormElement | null >( null );
 
