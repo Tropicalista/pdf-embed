@@ -10,12 +10,12 @@ let _wordpress_notices = require("@wordpress/notices");
 let _wordpress_core_data = require("@wordpress/core-data");
 let react_jsx_runtime = require("react/jsx-runtime");
 // packages/admin-ui/src/components/resetButton.tsx
-function ResetButton() {
+function ResetButton({ optionName }) {
 	const { isSaving } = (0, _wordpress_data.useSelect)((select) => ({ isSaving: select(_wordpress_core_data.store).isSavingEntityRecord("root", "site") }), []);
 	const { saveEntityRecord } = (0, _wordpress_data.useDispatch)(_wordpress_core_data.store);
 	const { createSuccessNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 	const resetSettings = async () => {
-		await saveEntityRecord("root", "site", { pdf_embed: null });
+		await saveEntityRecord("root", "site", { [optionName]: null });
 		createSuccessNotice((0, _wordpress_i18n.__)("Settings reset successfully.", "pdf-embed"), { type: "snackbar" });
 	};
 	return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {

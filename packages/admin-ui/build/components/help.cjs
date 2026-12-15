@@ -120,7 +120,8 @@ var style_module_default = {
 	"starsLink": "_83f7b65da2f4a069__starsLink"
 };
 // packages/admin-ui/src/components/help.tsx
-function Help() {
+function Help({ wpSlug, website }) {
+	const url = "https://wordpress.org/support/plugin/" + wpSlug;
 	return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_ui.Stack, {
 		direction: "column",
 		gap: "lg",
@@ -128,20 +129,20 @@ function Help() {
 		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_ui.Card.Root, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Card.Header, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Card.Title, { children: (0, _wordpress_i18n.__)("Need help?", "pdf-embed") }) }), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_ui.Card.Content, { children: [
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.__)("Detailed documentation is available on the plugin website.", "pdf-embed") }),
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Link, {
-				href: "https://docs.formello.net",
+				href: website ?? url,
 				openInNewTab: true,
 				children: (0, _wordpress_i18n.__)("Documentation", "pdf-embed")
 			}),
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.__)("We would love to help you out if you need any help.", "pdf-embed") }),
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Link, {
-				href: "https://wordpress.org/support/plugin/pdf-embed/",
+				href: url,
 				openInNewTab: true,
 				children: (0, _wordpress_i18n.__)("Ask a question", "pdf-embed")
 			})
 		] })] }), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_ui.Card.Root, {
 			className: style_module_default.box,
 			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Card.Header, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Card.Title, { children: (0, _wordpress_i18n.__)("Do you like the plugin?", "pdf-embed") }) }), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_ui.Card.Content, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.__)("If you like PDF Embed plugin you can share a review to help us and spread some love!", "pdf-embed") }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Link, {
-				href: "https://wordpress.org/support/plugin/pdf-embed/reviews/#new-post",
+				href: url + "/reviews/#new-post",
 				className: style_module_default.starsLink,
 				openInNewTab: true,
 				children: (0, _wordpress_i18n.__)("Rate 5 stars!", "pdf-embed")

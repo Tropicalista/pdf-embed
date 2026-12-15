@@ -3,9 +3,12 @@ import { useDispatch, useSelect } from '@wordpress/data';
 import { AlertDialog, Button } from '@wordpress/ui';
 import { store as noticesStore } from '@wordpress/notices';
 import { store as coreDataStore } from '@wordpress/core-data';
-import styles from './style.module.css';
 
-function ResetButton() {
+interface ResetButtonProps {
+	optionName: string;
+}
+
+function ResetButton( { optionName }: ResetButtonProps ) {
 	const { isSaving } = useSelect(
 		( select ) => ( {
 			isSaving: select( coreDataStore ).isSavingEntityRecord(
@@ -21,7 +24,7 @@ function ResetButton() {
 
 	const resetSettings = async () => {
 		await saveEntityRecord( 'root', 'site', {
-			pdf_embed: null,
+			[optionName]: null,
 		} );
 		createSuccessNotice(
 			__( 'Settings reset successfully.', 'pdf-embed' ),

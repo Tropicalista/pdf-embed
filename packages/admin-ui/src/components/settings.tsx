@@ -6,9 +6,9 @@ import { store as noticesStore } from '@wordpress/notices';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { Card, Spinner, Stack, Button } from '@wordpress/ui';
 import { DataForm, useFormValidity, type Form, type Field } from '@wordpress/dataviews';
+import { AdminSidebarSlot } from './sidebar-slot';
 import styles from './style.module.css';
 import { ResetButton } from './resetButton';
-import Help from './help';
 
 // 1. Definisci il contratto delle props
 interface SettingsProps {
@@ -30,7 +30,7 @@ function Settings( { title, subtitle, optionName='pdf_embed', form, fields, logo
 		hasResolved,
 		edit,
 		save,
-	} = useEntityRecord< Record< string, any > >( 'root', 'site', '' );
+	} = useEntityRecord< Record< string, any > >( 'root', 'site', undefined );
 
 	const isSaving = useSelect(
 		( select ) =>
@@ -61,7 +61,7 @@ function Settings( { title, subtitle, optionName='pdf_embed', form, fields, logo
 
 	const saveSettings = async () => {
 		if ( ! containerRef.current?.checkValidity() ) {
-			return;
+			//return;
 		}
 		try {
 			await save();
@@ -164,11 +164,11 @@ function Settings( { title, subtitle, optionName='pdf_embed', form, fields, logo
 										handleChange( edits )
 									}
 								/>
-								<ResetButton />
+								<ResetButton optionName={ optionName } />
 							</Stack>
 						</Card.Content>
 					</Card.Root>
-					<Help />
+					<AdminSidebarSlot />
 				</Stack>
 			</div>
 		</Page>

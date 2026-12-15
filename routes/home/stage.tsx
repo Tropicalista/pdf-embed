@@ -1,4 +1,9 @@
-import { Settings } from '@pdf-embed/admin-ui';
+import {
+	Settings,
+	SettingsProvider,
+	AdminSidebarFill,
+	Help,
+} from '@pdf-embed/admin-ui';
 import { fields } from './constants';
 // @ts-expect-error SVG assets are resolved by the build tool.
 import logo from '../../assets/logo.svg';
@@ -38,7 +43,19 @@ const form = {
 function Stage() {
 
 	return (
-		<Settings name="pdf_embed" form={ form } fields={ fields } logo={ logo } />
+
+		<SettingsProvider>
+			<Settings 
+				optionName="pdf_embed" 
+				form={ form } 
+				fields={ fields } 
+				logo={ logo }
+			/>
+
+			<AdminSidebarFill>
+				<Help wpSlug="pdf-embed" website="https://wordpress.org/plugins/pdf-embed/" />
+			</AdminSidebarFill>
+		</SettingsProvider>
 	);
 }
 

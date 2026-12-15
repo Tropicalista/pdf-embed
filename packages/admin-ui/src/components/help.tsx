@@ -3,7 +3,13 @@ import styles from './style.module.css';
 
 import { __ } from '@wordpress/i18n';
 
-export default function Help() {
+interface HelpProps {
+	wpSlug: string;
+	website?: string;
+}
+
+export default function Help( { wpSlug, website }: HelpProps ) {
+	const url = 'https://wordpress.org/support/plugin/'  + wpSlug;
 	return (
 		<Stack direction="column" gap="lg" className={ styles.adsContainer }>
 			<Card.Root>
@@ -19,7 +25,7 @@ export default function Help() {
 						) }
 					</p>
 
-					<Link href="https://docs.formello.net" openInNewTab>
+					<Link href={ website ?? url } openInNewTab>
 						{ __( 'Documentation', 'pdf-embed' ) }
 					</Link>
 					<p>
@@ -30,7 +36,7 @@ export default function Help() {
 					</p>
 
 					<Link
-						href="https://wordpress.org/support/plugin/pdf-embed/"
+						href={ url }
 						openInNewTab
 					>
 						{ __( 'Ask a question', 'pdf-embed' ) }
@@ -52,7 +58,7 @@ export default function Help() {
 						) }
 					</p>
 					<Link
-						href="https://wordpress.org/support/plugin/pdf-embed/reviews/#new-post"
+						href={ url + '/reviews/#new-post' }
 						className={ styles.starsLink }
 						openInNewTab
 					>

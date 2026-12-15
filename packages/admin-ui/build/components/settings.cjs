@@ -3,29 +3,6 @@ Object.defineProperties(exports, {
 	__esModule: { value: true },
 	[Symbol.toStringTag]: { value: "Module" }
 });
-// \0rolldown/runtime.js
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") {
-		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
-			desc = __getOwnPropDesc(from, key);
-			__defProp(to, key, {
-				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
-				enumerable: !desc || desc.enumerable
-			});
-		}
-	}
-	return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
-	value: mod,
-	enumerable: true
-}) : target, mod));
 let _wordpress_admin_ui = require("@wordpress/admin-ui");
 let _wordpress_i18n = require("@wordpress/i18n");
 let _wordpress_element = require("@wordpress/element");
@@ -34,10 +11,9 @@ let _wordpress_notices = require("@wordpress/notices");
 let _wordpress_data = require("@wordpress/data");
 let _wordpress_ui = require("@wordpress/ui");
 let _wordpress_dataviews = require("@wordpress/dataviews");
+let __sidebar_slot_tsx = require("./sidebar-slot.cjs");
 let __resetButton_tsx = require("./resetButton.cjs");
-let __help_tsx = require("./help.cjs");
 let react_jsx_runtime = require("react/jsx-runtime");
-__help_tsx = __toESM(__help_tsx);
 // node_modules/.pnpm/@wordpress+style-runtime@0.17.0/node_modules/@wordpress/style-runtime/src/index.ts
 const STYLE_HASH_ATTRIBUTE = "data-wp-hash";
 /**
@@ -154,7 +130,7 @@ var style_module_default = {
 // packages/admin-ui/src/components/settings.tsx
 function Settings({ title, subtitle, optionName = "pdf_embed", form, fields, logo }) {
 	const containerRef = (0, _wordpress_element.useRef)(null);
-	const { record, editedRecord, hasEdits, hasResolved, edit, save } = (0, _wordpress_core_data.useEntityRecord)("root", "site", optionName);
+	const { record, editedRecord, hasEdits, hasResolved, edit, save } = (0, _wordpress_core_data.useEntityRecord)("root", "site", void 0);
 	const isSaving = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).isSavingEntityRecord("root", "site", void 0), []);
 	const settings = editedRecord?.[optionName] ?? {};
 	const { createNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
@@ -166,7 +142,7 @@ function Settings({ title, subtitle, optionName = "pdf_embed", form, fields, log
 	};
 	const { validity, isValid } = (0, _wordpress_dataviews.useFormValidity)(settings || {}, fields, form);
 	const saveSettings = async () => {
-		if (!containerRef.current?.checkValidity()) return;
+		if (!containerRef.current?.checkValidity()) {}
 		try {
 			await save();
 			createNotice("info", "🎯 " + (0, _wordpress_i18n.__)("Settings saved.", "pdf-embed"), { type: "snackbar" });
@@ -229,9 +205,9 @@ function Settings({ title, subtitle, optionName = "pdf_embed", form, fields, log
 							form,
 							validity,
 							onChange: (edits) => handleChange(edits)
-						}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(__resetButton_tsx.ResetButton, {})]
+						}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(__resetButton_tsx.ResetButton, { optionName })]
 					}) })]
-				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(__help_tsx.default, {})]
+				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(__sidebar_slot_tsx.AdminSidebarSlot, {})]
 			})
 		})
 	});
