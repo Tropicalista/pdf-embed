@@ -61,7 +61,7 @@ function Settings( { title, subtitle, optionName='pdf_embed', form, fields, logo
 
 	const saveSettings = async () => {
 		if ( ! containerRef.current?.checkValidity() ) {
-			//return;
+			return;
 		}
 		try {
 			await save();
@@ -116,7 +116,7 @@ function Settings( { title, subtitle, optionName='pdf_embed', form, fields, logo
 		<Page
 			title={ title ?? __( 'Settings', 'pdf-embed' ) }
 			subTitle={ subtitle }
-			visual={ <img src={ logo } alt="" /> }
+			visual={ logo ? <img src={ logo } /> : null }
 			actions={
 				<Button
 					type="submit"
