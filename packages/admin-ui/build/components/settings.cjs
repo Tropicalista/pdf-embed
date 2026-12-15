@@ -152,18 +152,14 @@ var style_module_default = {
 	"starsLink": "_83f7b65da2f4a069__starsLink"
 };
 // packages/admin-ui/src/components/settings.tsx
-function Settings({ name = "pdf_embed", form, fields, logo }) {
-	const [settings] = (0, _wordpress_core_data.useEntityProp)("root", "site", name);
+function Settings({ title, subtitle, optionName = "pdf_embed", form, fields, logo }) {
 	const containerRef = (0, _wordpress_element.useRef)(null);
-	const { isSaving, hasEdits, hasResolved } = (0, _wordpress_data.useSelect)((select) => ({
-		hasResolved: select(_wordpress_core_data.store).hasFinishedResolution("getEntityRecord", ["root", "site"]),
-		isSaving: select(_wordpress_core_data.store).isSavingEntityRecord("root", "site"),
-		hasEdits: select(_wordpress_core_data.store).hasEditsForEntityRecord("root", "site", void 0)
-	}), []);
-	const { saveEditedEntityRecord, editEntityRecord } = (0, _wordpress_data.useDispatch)(_wordpress_core_data.store);
+	const { record, editedRecord, hasEdits, hasResolved, edit, save } = (0, _wordpress_core_data.useEntityRecord)("root", "site", "");
+	const isSaving = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).isSavingEntityRecord("root", "site", void 0), []);
+	const settings = editedRecord?.[optionName] ?? {};
 	const { createNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 	const handleChange = (edits) => {
-		editEntityRecord("root", "site", void 0, { pdf_embed: {
+		edit({ [optionName]: {
 			...typeof settings === "object" && settings !== null ? settings : {},
 			...edits
 		} });
@@ -172,7 +168,7 @@ function Settings({ name = "pdf_embed", form, fields, logo }) {
 	const saveSettings = async () => {
 		if (!containerRef.current?.checkValidity()) return;
 		try {
-			await saveEditedEntityRecord("root", "site", void 0, { throwOnError: true });
+			await save();
 			createNotice("info", "🎯 " + (0, _wordpress_i18n.__)("Settings saved.", "pdf-embed"), { type: "snackbar" });
 		} catch (error) {
 			const message = error instanceof Error ? error.message : String(error);
@@ -195,11 +191,11 @@ function Settings({ name = "pdf_embed", form, fields, logo }) {
 		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Spinner, { color: "currentColor" }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { children: "Loading…" })]
 	});
 	return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_admin_ui.Page, {
-		title: (0, _wordpress_i18n.__)("Settings", "pdf-embed"),
-		subTitle: (0, _wordpress_i18n.__)("Here you can set the global settings that will be available for all Pdf Embed blocks sitewide. This settings are also valid for lightbox.", "pdf-embed"),
+		title: title ?? (0, _wordpress_i18n.__)("Settings", "pdf-embed"),
+		subTitle: subtitle,
 		visual: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("img", {
 			src: logo,
-			alt: "PDF Embed"
+			alt: ""
 		}),
 		actions: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Button, {
 			type: "submit",

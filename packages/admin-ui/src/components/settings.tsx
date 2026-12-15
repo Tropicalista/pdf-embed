@@ -1,7 +1,7 @@
 import { Page } from '@wordpress/admin-ui';
 import { __ } from '@wordpress/i18n';
 import { useRef, useEffect } from '@wordpress/element';
-import { store as coreDataStore, useEntityProp } from '@wordpress/core-data';
+import { store as coreDataStore, useEntityProp, useEntityRecord } from '@wordpress/core-data';
 import { store as noticesStore } from '@wordpress/notices';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { Card, Spinner, Stack, Button } from '@wordpress/ui';
@@ -12,42 +12,39 @@ import Help from './help';
 
 // 1. Definisci il contratto delle props
 interface SettingsProps {
-  name: string;
-  form: Form;
-  fields: Field<any>[];
-  logo: string;
+	title?: string;
+	subtitle?: string;
+	optionName: string;
+	form: Form;
+	fields: Field<any>[];
+	logo?: string;
 }
 
-function Settings( { name='pdf_embed', form, fields, logo }: SettingsProps ) {
-	const [ settings ] = useEntityProp( 'root', 'site', name );
+function Settings( { title, subtitle, optionName='pdf_embed', form, fields, logo }: SettingsProps ) {
 	const containerRef = useRef< HTMLFormElement | null >( null );
 
-	const { isSaving, hasEdits, hasResolved } = useSelect(
-		( select ) => ( {
-			hasResolved: select( coreDataStore ).hasFinishedResolution(
-				'getEntityRecord',
-				[ 'root', 'site' ]
-			),
-			isSaving: select( coreDataStore ).isSavingEntityRecord(
-				'root',
-				'site'
-			),
-			hasEdits: select( coreDataStore ).hasEditsForEntityRecord(
-				'root',
-				'site',
-				undefined
-			),
-		} ),
+	const {
+		record,
+		editedRecord,
+		hasEdits,
+		hasResolved,
+		edit,
+		save,
+	} = useEntityRecord< Record< string, any > >( 'root', 'site', '' );
+
+	const isSaving = useSelect(
+		( select ) =>
+			select( coreDataStore ).isSavingEntityRecord( 'root', 'site', undefined ),
 		[]
 	);
 
-	const { saveEditedEntityRecord, editEntityRecord } =
-		useDispatch( coreDataStore );
+	const settings = editedRecord?.[ optionName ] ?? {};
+
 	const { createNotice } = useDispatch( noticesStore );
 
 	const handleChange = ( edits: Partial< typeof settings > ) => {
-		editEntityRecord( 'root', 'site', undefined, {
-			pdf_embed: {
+		edit( {
+			[ optionName ]: {
 				...( typeof settings === 'object' && settings !== null
 					? settings
 					: {} ),
@@ -67,9 +64,7 @@ function Settings( { name='pdf_embed', form, fields, logo }: SettingsProps ) {
 			return;
 		}
 		try {
-			await saveEditedEntityRecord( 'root', 'site', undefined, {
-				throwOnError: true,
-			} );
+			await save();
 			createNotice(
 				'info',
 				'🎯 ' + __( 'Settings saved.', 'pdf-embed' ),
@@ -119,12 +114,9 @@ function Settings( { name='pdf_embed', form, fields, logo }: SettingsProps ) {
 
 	return (
 		<Page
-			title={ __( 'Settings', 'pdf-embed' ) }
-			subTitle={ __(
-				'Here you can set the global settings that will be available for all Pdf Embed blocks sitewide. This settings are also valid for lightbox.',
-				'pdf-embed'
-			) }
-			visual={ <img src={ logo } alt="PDF Embed" /> }
+			title={ title ?? __( 'Settings', 'pdf-embed' ) }
+			subTitle={ subtitle }
+			visual={ <img src={ logo } alt="" /> }
 			actions={
 				<Button
 					type="submit"
