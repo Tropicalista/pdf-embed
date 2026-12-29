@@ -7,6 +7,8 @@
 /routes
 /blocks
 /languages
+/bin
+/packages
 
 .distignore
 .DS_Store

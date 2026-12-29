@@ -69,6 +69,12 @@ importers:
       '@wordpress/scripts':
         specifier: ^37.3.0
         version: 37.3.0(@playwright/test@1.66.0)(@types/node@26.6.12)(@types/react@19.3.3)(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.16.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@wordpress/theme@5.1.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(csso@5.0.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass-embedded@1.109.0)(supports-color@10.2.2)(svgo@3.3.5)(type-fest@5.10.0)(typescript@6.0.3)
+      acorn:
+        specifier: ^8.19.2
+        version: 8.19.2
+      acorn-walk:
+        specifier: ^8.3.5
+        version: 8.3.5
       eslint:
         specifier: ^10.16.0
         version: 10.16.0(supports-color@10.2.2)
@@ -82,7 +88,35 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
-  packages/admin-ui: {}
+  packages/admin-ui:
+    dependencies:
+      '@wordpress/admin-ui':
+        specifier: '*'
+        version: 3.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/components':
+        specifier: '*'
+        version: 43.0.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))
+      '@wordpress/core-data':
+        specifier: '*'
+        version: 9.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/data':
+        specifier: '*'
+        version: 11.3.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/dataviews':
+        specifier: '*'
+        version: 22.2.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/element':
+        specifier: '*'
+        version: 10.3.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/i18n':
+        specifier: '*'
+        version: 7.3.0
+      '@wordpress/notices':
+        specifier: '*'
+        version: 6.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/ui':
+        specifier: '*'
+        version: 0.26.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
 packages:
 
@@ -2807,6 +2841,11 @@ packages:
 
   acorn@8.19.0:
     resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
+    engines: {node: '>=0.4.0'}
+    hasBin: true
+
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -10097,15 +10136,17 @@ snapshots:
       mime-types: 3.0.2
       negotiator: 1.1.0
 
-  acorn-jsx@5.3.2(acorn@8.19.0):
+  acorn-jsx@5.3.2(acorn@8.19.2):
     dependencies:
-      acorn: 8.19.0
+      acorn: 8.19.2
 
   acorn-walk@8.3.5:
     dependencies:
       acorn: 8.19.0
 
   acorn@8.19.0: {}
+
+  acorn@8.19.2: {}
 
   adm-zip@0.6.1: {}
 
@@ -11303,8 +11344,8 @@ snapshots:
 
   espree@11.2.0:
     dependencies:
-      acorn: 8.19.0
-      acorn-jsx: 5.3.2(acorn@8.19.0)
+      acorn: 8.19.2
+      acorn-jsx: 5.3.2(acorn@8.19.2)
       eslint-visitor-keys: 5.0.1
 
   esquery@1.7.0:
@@ -14013,7 +14054,7 @@ snapshots:
   terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
-      acorn: 8.19.0
+      acorn: 8.19.2
       commander: 2.20.3
       source-map-support: 0.5.21
 
@@ -14268,7 +14309,7 @@ snapshots:
   webpack-bundle-analyzer@4.10.2:
     dependencies:
       '@discoveryjs/json-ext': 0.5.7
-      acorn: 8.19.0
+      acorn: 8.19.2
       acorn-walk: 8.3.5
       commander: 7.2.0
       debounce: 1.2.1

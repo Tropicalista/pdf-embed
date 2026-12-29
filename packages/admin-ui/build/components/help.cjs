@@ -140,11 +140,11 @@ function Help({ wpSlug, website, pluginName }) {
 			})
 		] })] }), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_ui.Card.Root, {
 			className: style_module_default.box,
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Card.Header, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Card.Title, { children: (0, _wordpress_i18n.__)("Do you like the plugin?", "pdf-embed") }) }), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_ui.Card.Content, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: pluginName ? sprintf(
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Card.Header, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Card.Title, { children: (0, _wordpress_i18n.__)("Do you like the plugin?", "pdf-embed") }) }), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_ui.Card.Content, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: pluginName ? (0, _wordpress_i18n.sprintf)(
 				/** translators: %s: Plugin name */
-				(0, _wordpress_i18n.__)("If you like the %s plugin you can share a review to help us and spread some love!", "admin-ui"),
+				(0, _wordpress_i18n.__)("If you like the %s plugin you can share a review to help us and spread some love!", "pdf-embed"),
 				pluginName
-			) : (0, _wordpress_i18n.__)("If you like this plugin you can share a review to help us and spread some love!", "admin-ui") }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Link, {
+			) : (0, _wordpress_i18n.__)("If you like this plugin you can share a review to help us and spread some love!", "pdf-embed") }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_ui.Link, {
 				href: url + "/reviews/#new-post",
 				className: style_module_default.starsLink,
 				openInNewTab: true,

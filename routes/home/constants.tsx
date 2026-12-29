@@ -69,7 +69,7 @@ const fields: Field< any >[] = [
 						href="https://www.adobe.io/apis/documentcloud/dcsdk/pdf-embed.html"
 						openInNewTab
 					>
-						{ __( 'Adobe Official site' ) }
+						{ __( 'Adobe Official site', 'pdf-embed' ) }
 					</Link>
 				),
 			}

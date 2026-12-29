@@ -1,10 +1,11 @@
 {
   "name": "pdf-embed",
+  "version": "0.7.3",
   "private": true,
   "scripts": {
     "clean": "rm -rf build",
     "format": "wp-scripts format",
-    "build": "npm run build:admin && npm run build:blocks",
+    "build": "npm run build:admin && npm run build:blocks && node bin/extract-strings.mjs",
     "build:admin": "npm run clean && wp-build --no-script-debug",
     "build:blocks": "wp-scripts build --devtool source-map --webpack-src-dir=blocks --output-path=build/blocks --webpack-copy-php",
     "dev": "npm-run-all --parallel dev:admin dev:blocks",
@@ -33,6 +34,8 @@
     "@wordpress/eslint-plugin": "^28.2.0",
     "@wordpress/prettier-config": "^5.3.0",
     "@wordpress/scripts": "^37.3.0",
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
     "eslint": "^10.16.0",
     "npm-run-all": "^4.1.5",
     "prettier": "npm:wp-prettier@^3.9.6",

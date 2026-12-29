@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'version'          => ',',
+	'version'          => '0.7.3',
 	'build_url'        => plugin_dir_url( __FILE__ ),
 	'has_debug_assets' => false,
 );
