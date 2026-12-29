@@ -107,6 +107,16 @@ add_action(
 	}
 );
 
+add_action(
+	'pdf-embed-settings-wp-admin_init',
+	function () {
+		// Available since WordPress 7.0.
+		if ( function_exists( 'wp_set_script_module_translations' ) ) {
+			wp_set_script_module_translations( 'pdf-embed/routes/home/content', 'pdf-embed' );
+		}
+	},
+	20
+);
 
 /**
  * Adds pdf embed to button

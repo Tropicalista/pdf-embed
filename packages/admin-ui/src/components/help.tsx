@@ -3,15 +3,16 @@ import styles from './style.module.css';
 
 import { __ } from '@wordpress/i18n';
 
-interface HelpProps {
+export interface HelpProps {
 	wpSlug: string;
 	website?: string;
+	pluginName?: string;
 }
 
-export default function Help( { wpSlug, website }: HelpProps ) {
+export default function Help( { wpSlug, website, pluginName }: HelpProps ) {
 	const url = 'https://wordpress.org/support/plugin/'  + wpSlug;
 	return (
-		<Stack direction="column" gap="lg" className={ styles.adsContainer }>
+		<Stack direction="column" gap="lg">
 			<Card.Root>
 				<Card.Header>
 					<Card.Title>{ __( 'Need help?', 'pdf-embed' ) }</Card.Title>
@@ -52,10 +53,19 @@ export default function Help( { wpSlug, website }: HelpProps ) {
 
 				<Card.Content>
 					<p>
-						{ __(
-							'If you like PDF Embed plugin you can share a review to help us and spread some love!',
-							'pdf-embed'
-						) }
+						{ pluginName
+							? sprintf(
+									/* translators: %s: Plugin name */
+									__(
+										'If you like the %s plugin you can share a review to help us and spread some love!',
+										'admin-ui'
+									),
+									pluginName
+							  )
+							: __(
+									'If you like this plugin you can share a review to help us and spread some love!',
+									'admin-ui'
+							  ) }
 					</p>
 					<Link
 						href={ url + '/reviews/#new-post' }

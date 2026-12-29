@@ -18,6 +18,8 @@
 		/* Colonna sinistra: occupa tutto lo spazio restante */
 		& .mainContent {
 			flex: 1;
+			min-width: 0;
+			width: 100%;
 		}
 
 		/* Colonna destra: rimane sempre fissa a 200px */
@@ -63,11 +65,16 @@
 				}
 			}
 		}
-	}
-}
 
-@media (max-width: 768px) {
-	.content {
-		flex-direction: column;
+		@media (max-width: 768px) {
+			flex-direction: column;
+
+			& .adsContainer {
+				flex: 1 1 auto;
+				position: static;
+				width: 100%;
+			}
+		}
+
 	}
 }

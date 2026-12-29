@@ -2,5 +2,16 @@
   "name": "@pdf-embed/admin-ui",
   "version": "1.0.0",
   "private": true,
-  "main": "src/index.tsx"
+  "main": "src/index.tsx",
+  "peerDependencies": {
+    "@wordpress/admin-ui": "*",
+    "@wordpress/components": "*",
+    "@wordpress/core-data": "*",
+    "@wordpress/data": "*",
+    "@wordpress/dataviews": "*",
+    "@wordpress/element": "*",
+    "@wordpress/i18n": "*",
+    "@wordpress/notices": "*",
+    "@wordpress/ui": "*"
+  }
 }

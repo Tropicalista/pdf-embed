@@ -3,12 +3,19 @@ import { createInterpolateElement } from '@wordpress/element';
 import { SelectControl, Link } from '@wordpress/ui';
 import type { Field, NormalizedField } from '@wordpress/dataviews';
 
+const apiKeyValidationCache = new Map< string, string | null >();
+
 async function validate( item: any, field: NormalizedField< any > ) {
 	const value = field.getValue( { item } );
 	const url = 'https://viewlicense.adobe.io/viewsdklicense/jwt';
 
 	if ( ! value || value.length < 8 ) {
 		return __( 'Please insert a valid API key.', 'pdf-embed' );
+	}
+
+	// If already validated, not re-check.
+	if ( apiKeyValidationCache.has( value ) ) {
+		return apiKeyValidationCache.get( value ) ?? null;
 	}
 
 	const data = {
@@ -30,12 +37,16 @@ async function validate( item: any, field: NormalizedField< any > ) {
 			body: JSON.stringify( data ),
 		} );
 
-		if ( ! response?.ok ) {
-			return __( 'This key is not valid for this domain.', 'pdf-embed' );
-		}
+		const result = response?.ok
+			? null
+			: __( 'This key is not valid for this domain.', 'pdf-embed' );
+
+		apiKeyValidationCache.set( value, result );
 		return null;
 	} catch ( error ) {
-		return __( 'This key is not valid for this domain.', 'pdf-embed' );
+		const errorMsg = __( 'This key is not valid for this domain.', 'pdf-embed' );
+		apiKeyValidationCache.set( value, errorMsg );
+		return errorMsg;
 	}
 }
 
@@ -79,7 +90,7 @@ const fields: Field< any >[] = [
 				),
 			},
 			{
-				label: 'Sized Container',
+				label: __('Sized Container', 'pdf-embed'),
 				value: 'SIZED_CONTAINER',
 				description: __(
 					'The sized container mode displays PDFs in a boxed container with landscape orientation.',
@@ -248,7 +259,7 @@ const fields: Field< any >[] = [
 	},
 	{
 		id: 'enableFormFilling',
-		label: 'Enable Form Filling',
+		label: __('Enable Form Filling', 'pdf-embed'),
 		type: 'boolean',
 		description: __(
 			'If true, form filling is enabled and users can edit fields in full window embed mode.',

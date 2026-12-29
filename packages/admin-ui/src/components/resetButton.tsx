@@ -4,61 +4,82 @@ import { AlertDialog, Button } from '@wordpress/ui';
 import { store as noticesStore } from '@wordpress/notices';
 import { store as coreDataStore } from '@wordpress/core-data';
 
-interface ResetButtonProps {
-	optionName: string;
+export interface ResetButtonLabels {
+	trigger?: string;
+	dialogTitle?: string;
+	dialogMessage?: string;
+	successNotice?: string;
 }
 
-function ResetButton( { optionName }: ResetButtonProps ) {
-	const { isSaving } = useSelect(
-		( select ) => ( {
-			isSaving: select( coreDataStore ).isSavingEntityRecord(
-				'root',
-				'site'
-			),
-		} ),
+export interface ResetButtonProps {
+	optionName: string;
+	labels?: ResetButtonLabels;
+	variant?: 'minimal' | 'outline' | 'solid';
+	onResetSuccess?: () => void;
+}
+
+function ResetButton( {
+	optionName,
+	labels = {},
+	variant = 'minimal',
+	onResetSuccess,
+}: ResetButtonProps ) {
+	const isSaving = useSelect(
+		( select ) =>
+			select( coreDataStore ).isSavingEntityRecord( 'root', 'site', undefined ),
 		[]
 	);
 
 	const { saveEntityRecord } = useDispatch( coreDataStore );
-	const { createSuccessNotice } = useDispatch( noticesStore );
+	const { createSuccessNotice, createErrorNotice } = useDispatch( noticesStore );
 
 	const resetSettings = async () => {
-		await saveEntityRecord( 'root', 'site', {
-			[optionName]: null,
-		} );
-		createSuccessNotice(
-			__( 'Settings reset successfully.', 'pdf-embed' ),
-			{ type: 'snackbar' }
-		);
+		try {
+			await saveEntityRecord( 'root', 'site', {
+				[ optionName ]: null,
+			} );
+			createSuccessNotice(
+				labels.successNotice ??
+					__( 'Settings reset successfully.', 'pdf-embed' ),
+				{ type: 'snackbar' }
+			);
+			onResetSuccess?.();
+		} catch ( error ) {
+			const message =
+				error instanceof Error ? error.message : String( error );
+			createErrorNotice( '⚠️ ' + message, {
+				type: 'snackbar',
+				explicitDismiss: true,
+			} );
+		}
 	};
 
 	return (
-		<div className="experiments-page__footer">
-			<AlertDialog.Root onConfirm={ resetSettings }>
-				<AlertDialog.Trigger
-					nativeButton={ true }
-					disabled={ isSaving }
-					render={ ( { onClick, ...props } ) => (
-						<Button
-							variant="minimal"
-							{ ...props }
-							onClick={ onClick }
-						>
-							{ __( 'Reset settings', 'pdf-embed' ) }
-						</Button>
-					) }
-				></AlertDialog.Trigger>
-				<AlertDialog.Popup
-					title={ __( 'Reset settings', 'pdf-embed' ) }
-					intent="irreversible"
-				>
-					{ __(
+		<AlertDialog.Root onConfirm={ resetSettings }>
+			<AlertDialog.Trigger
+				nativeButton={ true }
+				disabled={ isSaving }
+				render={ ( { onClick, ...props } ) => (
+					<Button
+						variant={ variant }
+						{ ...props }
+						onClick={ onClick }
+					>
+						{ labels.trigger ?? __( 'Reset settings', 'pdf-embed' ) }
+					</Button>
+				) }
+			/>
+			<AlertDialog.Popup
+				title={ labels.dialogTitle ?? __( 'Reset settings', 'pdf-embed' ) }
+				intent="irreversible"
+			>
+				{ labels.dialogMessage ??
+					__(
 						'Are you sure you want to reset the settings?',
 						'pdf-embed'
 					) }
-				</AlertDialog.Popup>
-			</AlertDialog.Root>
-		</div>
+			</AlertDialog.Popup>
+		</AlertDialog.Root>
 	);
 }
 

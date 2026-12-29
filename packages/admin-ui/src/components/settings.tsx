@@ -1,178 +1,94 @@
+// src/components/settings.tsx
 import { Page } from '@wordpress/admin-ui';
 import { __ } from '@wordpress/i18n';
-import { useRef, useEffect } from '@wordpress/element';
-import { store as coreDataStore, useEntityProp, useEntityRecord } from '@wordpress/core-data';
-import { store as noticesStore } from '@wordpress/notices';
-import { useDispatch, useSelect } from '@wordpress/data';
-import { Card, Spinner, Stack, Button } from '@wordpress/ui';
-import { DataForm, useFormValidity, type Form, type Field } from '@wordpress/dataviews';
-import { AdminSidebarSlot } from './sidebar-slot';
-import styles from './style.module.css';
-import { ResetButton } from './resetButton';
+import type { ReactNode } from 'react';
+import { Icon, Stack, Button } from '@wordpress/ui';
+import type { Form, Field } from '@wordpress/dataviews';
+import { SettingsHeaderActionsSlot } from './slots';
+import { useSettingsForm } from './use-settings-form';
+import { SettingsContent } from './settings-content';
+import { LoadingSpinner } from './spinner';
 
-// 1. Definisci il contratto delle props
-interface SettingsProps {
+export interface SettingsLabels {
+	saveButton?: string;
+	savedNotice?: string;
+	loading?: string;
+}
+
+export interface SettingsProps {
 	title?: string;
 	subtitle?: string;
 	optionName: string;
 	form: Form;
-	fields: Field<any>[];
-	logo?: string;
+	fields: Field< any >[];
+	logo?: string | ReactNode;
+	labels?: SettingsLabels;
+	showReset?: boolean;
+	sidebar?: ReactNode;
+	onSaveSuccess?: ( savedData: Record< string, any > ) => void;
+	onSaveError?: ( error: unknown ) => void;
 }
 
-function Settings( { title, subtitle, optionName='pdf_embed', form, fields, logo }: SettingsProps ) {
-	const containerRef = useRef< HTMLFormElement | null >( null );
-
-	const {
-		record,
-		editedRecord,
-		hasEdits,
-		hasResolved,
-		edit,
-		save,
-	} = useEntityRecord< Record< string, any > >( 'root', 'site', undefined as unknown as string );
-
-	const isSaving = useSelect(
-		( select ) =>
-			select( coreDataStore ).isSavingEntityRecord( 'root', 'site', undefined ),
-		[]
-	);
-
-	const settings = editedRecord?.[ optionName ] ?? {};
-
-	const { createNotice } = useDispatch( noticesStore );
-
-	const handleChange = ( edits: Partial< typeof settings > ) => {
-		edit( {
-			[ optionName ]: {
-				...( typeof settings === 'object' && settings !== null
-					? settings
-					: {} ),
-				...edits,
-			},
-		} );
-	};
-
-	const { validity, isValid } = useFormValidity(
-		settings || {},
+export function Settings( {
+	title,
+	subtitle,
+	optionName,
+	form,
+	fields,
+	logo,
+	labels = {},
+	showReset = true,
+	sidebar,
+	onSaveSuccess,
+	onSaveError,
+}: SettingsProps ) {
+	const formState = useSettingsForm( {
+		optionName,
+		form,
 		fields,
-		form
-	);
+		savedNotice: labels.savedNotice,
+		onSaveSuccess,
+		onSaveError,
+	} );
 
-	const saveSettings = async () => {
-		if ( ! containerRef.current?.checkValidity() ) {
-			return;
-		}
-		try {
-			await save();
-			createNotice(
-				'info',
-				'🎯 ' + __( 'Settings saved.', 'pdf-embed' ),
-				{
-					type: 'snackbar',
-				}
-			);
-		} catch ( error ) {
-			const message =
-				error instanceof Error ? error.message : String( error );
-			createNotice( 'error', '⚠️ ' + message, {
-				type: 'snackbar',
-				explicitDismiss: true,
-			} );
-		}
-	};
+	const { data, hasEdits, hasResolved, isSaving, save } = formState;
 
-	// Show validation messages on load without focusing
-	useEffect( () => {
-		if ( validity && containerRef.current ) {
-			const inputs =
-				containerRef.current.querySelectorAll< HTMLInputElement >(
-					'input'
-				);
-			inputs.forEach( ( input: HTMLInputElement ) => {
-				// Dispatch 'invalid' event to trigger the validation message display
-				input.dispatchEvent(
-					new Event( 'invalid', { bubbles: false } )
-				);
-			} );
-		}
-	}, [ validity ] );
-
-	if ( ! settings || ! hasResolved ) {
+	if ( ! data || ! hasResolved ) {
 		return (
-			<Stack
-				align="center"
-				direction="row"
-				gap="sm"
-				className={ styles.stageLoading }
-			>
-				<Spinner color="currentColor" />
-				<span>Loading…</span>
-			</Stack>
+			<LoadingSpinner />
 		);
 	}
+
+	const visual =
+		typeof logo === 'string' ? <img src={ logo } alt="" /> : ( logo ?? null );
 
 	return (
 		<Page
 			title={ title ?? __( 'Settings', 'pdf-embed' ) }
 			subTitle={ subtitle }
-			visual={ logo ? <img src={ logo } /> : null }
+			visual={ visual }
 			actions={
-				<Button
-					type="submit"
-					variant="solid"
-					loading={ isSaving }
-					disabled={ isSaving || ! hasEdits }
-					onClick={ saveSettings }
-				>
-					{ __( 'Save', 'pdf-embed' ) }
-				</Button>
+				<Stack direction="row" gap="sm" align="center">
+					<SettingsHeaderActionsSlot fillProps={ formState } />
+					<Button
+						type="submit"
+						variant="solid"
+						loading={ isSaving }
+						disabled={ isSaving || ! hasEdits }
+						onClick={ save }
+					>
+						{ labels.saveButton ?? __( 'Save', 'pdf-embed' ) }
+					</Button>
+				</Stack>
 			}
 			hasPadding={ true }
 		>
-			<div className={ styles.form }>
-				<Stack
-					gap="lg"
-					align="flex-start"
-					className={ styles.content }
-				>
-					<Card.Root className={ styles.mainContent }>
-						<Card.Header>
-							<Card.Title>
-								{ __( 'Global PDF Settings', 'pdf-embed' ) }
-							</Card.Title>
-						</Card.Header>
-						<Card.Content>
-							<Stack
-								gap="lg"
-								direction="column"
-								render={
-									<form
-										ref={ containerRef }
-										onSubmit={ ( e ) => {
-											e.preventDefault();
-										} }
-									/>
-								}
-							>
-								<DataForm
-									data={ settings }
-									fields={ fields }
-									form={ form }
-									validity={ validity }
-									onChange={ ( edits ) =>
-										handleChange( edits )
-									}
-								/>
-								<ResetButton optionName={ optionName } />
-							</Stack>
-						</Card.Content>
-					</Card.Root>
-					<AdminSidebarSlot />
-				</Stack>
-			</div>
+			<SettingsContent
+				optionName={ optionName }
+				formState={ formState }
+				showReset={ showReset }
+				sidebar={ sidebar }
+			/>
 		</Page>
 	);
 }
-
-export { Settings };
