@@ -1,7 +1,7 @@
 import { Card, Stack, Link } from '@wordpress/ui';
 import styles from './style.module.css';
 
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 export interface HelpProps {
 	wpSlug: string;
@@ -58,13 +58,13 @@ export default function Help( { wpSlug, website, pluginName }: HelpProps ) {
 									/* translators: %s: Plugin name */
 									__(
 										'If you like the %s plugin you can share a review to help us and spread some love!',
-										'admin-ui'
+										'pdf-embed'
 									),
 									pluginName
 							  )
 							: __(
 									'If you like this plugin you can share a review to help us and spread some love!',
-									'admin-ui'
+									'pdf-embed'
 							  ) }
 					</p>
 					<Link
