@@ -1,5 +1,3 @@
-packages:
-  - 'packages/*'
 allowBuilds:
   '@parcel/watcher': false
   core-js: false

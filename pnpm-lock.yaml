@@ -48,9 +48,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(supports-color@10.2.2))
-      '@pdf-embed/admin-ui':
-        specifier: workspace:*
-        version: link:packages/admin-ui
+      '@formello-forms/admin-ui':
+        specifier: git+ssh://git@github.com/formello-forms/core.git#main&path:/packages/admin-ui
+        version: git+ssh://git@github.com/formello-forms/core.git#c2e9a8ab84ea435c94c8a6a246933e64e6c71122&path:/packages/admin-ui(@wordpress/admin-ui@3.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/components@43.0.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3)))(@wordpress/core-data@9.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/data@11.3.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/dataviews@22.2.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/element@10.3.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/i18n@7.3.0)(@wordpress/notices@6.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/ui@0.26.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -87,36 +87,6 @@ importers:
       typescript:
         specifier: 6.0.3
         version: 6.0.3
-
-  packages/admin-ui:
-    dependencies:
-      '@wordpress/admin-ui':
-        specifier: '*'
-        version: 3.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@wordpress/components':
-        specifier: '*'
-        version: 43.0.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))
-      '@wordpress/core-data':
-        specifier: '*'
-        version: 9.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@wordpress/data':
-        specifier: '*'
-        version: 11.3.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@wordpress/dataviews':
-        specifier: '*'
-        version: 22.2.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@wordpress/element':
-        specifier: '*'
-        version: 10.3.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@wordpress/i18n':
-        specifier: '*'
-        version: 7.3.0
-      '@wordpress/notices':
-        specifier: '*'
-        version: 6.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@wordpress/ui':
-        specifier: '*'
-        version: 0.26.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
 packages:
 
@@ -905,6 +875,20 @@ packages:
 
   '@formatjs/icu-skeleton-parser@2.1.13':
     resolution: {integrity: sha512-IdAJ9NrHn7AF0zqncD9UpxQozTYyJtbwwrZnJMEKVxTcOOXtVkUb2XYTpNOGTAv58NCsk0rjRB9G+i2SvBmGAQ==}
+
+  '@formello-forms/admin-ui@git+ssh://git@github.com/formello-forms/core.git#c2e9a8ab84ea435c94c8a6a246933e64e6c71122&path:/packages/admin-ui':
+    resolution: {commit: c2e9a8ab84ea435c94c8a6a246933e64e6c71122, path: /packages/admin-ui, repo: ssh://git@github.com/formello-forms/core.git, type: git}
+    version: 1.0.0
+    peerDependencies:
+      '@wordpress/admin-ui': '*'
+      '@wordpress/components': '*'
+      '@wordpress/core-data': '*'
+      '@wordpress/data': '*'
+      '@wordpress/dataviews': '*'
+      '@wordpress/element': '*'
+      '@wordpress/i18n': '*'
+      '@wordpress/notices': '*'
+      '@wordpress/ui': '*'
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -7841,6 +7825,18 @@ snapshots:
       '@formatjs/icu-skeleton-parser': 2.1.13
 
   '@formatjs/icu-skeleton-parser@2.1.13': {}
+
+  ? '@formello-forms/admin-ui@git+ssh://git@github.com/formello-forms/core.git#c2e9a8ab84ea435c94c8a6a246933e64e6c71122&path:/packages/admin-ui(@wordpress/admin-ui@3.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/components@43.0.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3)))(@wordpress/core-data@9.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/data@11.3.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/dataviews@22.2.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/element@10.3.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/i18n@7.3.0)(@wordpress/notices@6.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@wordpress/ui@0.26.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))'
+  : dependencies:
+      '@wordpress/admin-ui': 3.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/components': 43.0.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))
+      '@wordpress/core-data': 9.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/data': 11.3.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/dataviews': 22.2.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/element': 10.3.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/i18n': 7.3.0
+      '@wordpress/notices': 6.3.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@wordpress/ui': 0.26.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   '@humanfs/core@0.19.2':
     dependencies:

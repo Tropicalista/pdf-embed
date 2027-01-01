@@ -12,10 +12,10 @@ import { simple } from 'acorn-walk';
 const TEXT_DOMAIN = 'pdf-embed';
 
 // Domini di pacchetti condivisi, sostituiti con TEXT_DOMAIN nei file .min.js.
-const SHARED_DOMAINS = [];
+const SHARED_DOMAINS = [ 'formello-forms-core' ];
 
 const BUILD_DIR = 'build';
-const SOURCE_DIRS = [ 'routes', 'packages' ];
+const SOURCE_DIRS = [ 'routes', 'node_modules/@formello-forms/admin-ui/src' ];
 
 // Senza questo controllo, con SCRIPT_DEBUG verrebbero caricati i file di sole stringhe.
 const constants = readFileSync( join( BUILD_DIR, 'constants.php' ), 'utf8' );
