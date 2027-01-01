@@ -5,7 +5,7 @@
   "scripts": {
     "clean": "rm -rf build",
     "format": "wp-scripts format",
-    "build": "npm run build:admin && npm run build:blocks && node bin/extract-strings.mjs",
+    "build": "npm run build:admin && npm run build:blocks && node bin/extract-strings.mjs && node bin/copy-shared-sources.mjs",
     "build:admin": "npm run clean && wp-build --no-script-debug",
     "build:blocks": "wp-scripts build --devtool source-map --webpack-src-dir=blocks --output-path=build/blocks --webpack-copy-php",
     "dev": "npm-run-all --parallel dev:admin dev:blocks",
@@ -14,9 +14,6 @@
     "packages-update": "wp-scripts packages-update",
     "plugin-zip": "wp-scripts plugin-zip"
   },
-  "workspaces": [
-    "packages/*"
-  ],
   "wpPlugin": {
     "name": "pdf_embed",
     "scriptGlobal": "pdfEmbed",
@@ -27,7 +24,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@pdf-embed/admin-ui": "workspace:*",
+    "@formello-forms/admin-ui": "git+ssh://git@github.com/formello-forms/core.git#main&path:/packages/admin-ui",
     "@types/react": "^19.3.3",
     "@wordpress/build": "^0.29.0",
     "@wordpress/data": "^11.3.0",

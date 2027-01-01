@@ -15,24 +15,24 @@ export default function Help( { wpSlug, website, pluginName }: HelpProps ) {
 		<Stack direction="column" gap="lg">
 			<Card.Root>
 				<Card.Header>
-					<Card.Title>{ __( 'Need help?', 'pdf-embed' ) }</Card.Title>
+					<Card.Title>{ __( 'Need help?', 'formello-forms-core' ) }</Card.Title>
 				</Card.Header>
 
 				<Card.Content>
 					<p>
 						{ __(
 							'Detailed documentation is available on the plugin website.',
-							'pdf-embed'
+							'formello-forms-core'
 						) }
 					</p>
 
 					<Link href={ website ?? url } openInNewTab>
-						{ __( 'Documentation', 'pdf-embed' ) }
+						{ __( 'Documentation', 'formello-forms-core' ) }
 					</Link>
 					<p>
 						{ __(
 							'We would love to help you out if you need any help.',
-							'pdf-embed'
+							'formello-forms-core'
 						) }
 					</p>
 
@@ -40,14 +40,14 @@ export default function Help( { wpSlug, website, pluginName }: HelpProps ) {
 						href={ url }
 						openInNewTab
 					>
-						{ __( 'Ask a question', 'pdf-embed' ) }
+						{ __( 'Ask a question', 'formello-forms-core' ) }
 					</Link>
 				</Card.Content>
 			</Card.Root>
 			<Card.Root className={ styles.box }>
 				<Card.Header>
 					<Card.Title>
-						{ __( 'Do you like the plugin?', 'pdf-embed' ) }
+						{ __( 'Do you like the plugin?', 'formello-forms-core' ) }
 					</Card.Title>
 				</Card.Header>
 
@@ -58,13 +58,13 @@ export default function Help( { wpSlug, website, pluginName }: HelpProps ) {
 									/* translators: %s: Plugin name */
 									__(
 										'If you like the %s plugin you can share a review to help us and spread some love!',
-										'pdf-embed'
+										'formello-forms-core'
 									),
 									pluginName
 							  )
 							: __(
 									'If you like this plugin you can share a review to help us and spread some love!',
-									'pdf-embed'
+									'formello-forms-core'
 							  ) }
 					</p>
 					<Link
@@ -72,7 +72,7 @@ export default function Help( { wpSlug, website, pluginName }: HelpProps ) {
 						className={ styles.starsLink }
 						openInNewTab
 					>
-						{ __( 'Rate 5 stars!', 'pdf-embed' ) }
+						{ __( 'Rate 5 stars!', 'formello-forms-core' ) }
 					</Link>
 				</Card.Content>
 			</Card.Root>

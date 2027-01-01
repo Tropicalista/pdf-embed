@@ -79,7 +79,7 @@ export function useSettingsForm({
 			const saved = await save();
 			createNotice(
 				'info',
-				savedNotice ?? '🎯 ' + __('Settings saved.', 'pdf-embed'),
+				savedNotice ?? '🎯 ' + __('Settings saved.', 'formello-forms-core'),
 				{ type: 'snackbar' }
 			);
 			onSaveSuccess?.(saved?.[optionName] ?? settings);

@@ -64,7 +64,7 @@ export function Settings( {
 
 	return (
 		<Page
-			title={ title ?? __( 'Settings', 'pdf-embed' ) }
+			title={ title ?? __( 'Settings', 'formello-forms-core' ) }
 			subTitle={ subtitle }
 			visual={ visual }
 			actions={
@@ -77,7 +77,7 @@ export function Settings( {
 						disabled={ isSaving || ! hasEdits }
 						onClick={ save }
 					>
-						{ labels.saveButton ?? __( 'Save', 'pdf-embed' ) }
+						{ labels.saveButton ?? __( 'Save', 'formello-forms-core' ) }
 					</Button>
 				</Stack>
 			}

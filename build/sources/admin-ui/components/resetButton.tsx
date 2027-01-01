@@ -40,7 +40,7 @@ function ResetButton( {
 			} );
 			createSuccessNotice(
 				labels.successNotice ??
-					__( 'Settings reset successfully.', 'pdf-embed' ),
+					__( 'Settings reset successfully.', 'formello-forms-core' ),
 				{ type: 'snackbar' }
 			);
 			onResetSuccess?.();
@@ -65,18 +65,18 @@ function ResetButton( {
 						{ ...props }
 						onClick={ onClick }
 					>
-						{ labels.trigger ?? __( 'Reset settings', 'pdf-embed' ) }
+						{ labels.trigger ?? __( 'Reset settings', 'formello-forms-core' ) }
 					</Button>
 				) }
 			/>
 			<AlertDialog.Popup
-				title={ labels.dialogTitle ?? __( 'Reset settings', 'pdf-embed' ) }
+				title={ labels.dialogTitle ?? __( 'Reset settings', 'formello-forms-core' ) }
 				intent="irreversible"
 			>
 				{ labels.dialogMessage ??
 					__(
 						'Are you sure you want to reset the settings?',
-						'pdf-embed'
+						'formello-forms-core'
 					) }
 			</AlertDialog.Popup>
 		</AlertDialog.Root>

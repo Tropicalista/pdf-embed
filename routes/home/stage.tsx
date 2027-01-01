@@ -3,7 +3,7 @@ import {
 	useSettingsForm,
 	Help,
 	LoadingSpinner
-} from '@pdf-embed/admin-ui';
+} from '@formello-forms/admin-ui';
 import { Page } from '@wordpress/admin-ui';
 import { Button, Stack } from '@wordpress/ui';
 import { fields } from './constants';

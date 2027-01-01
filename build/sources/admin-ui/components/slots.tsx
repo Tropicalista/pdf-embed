@@ -53,22 +53,22 @@ function createStandardSlot( name: string, defaultAs?: ElementType, defaultClass
 export const {
 	Fill: AdminSidebarFill,
 	Slot: AdminSidebarSlot,
-} = createStandardSlot( 'PdfEmbedAdminUISidebar', 'aside', styles.adsContainer );
+} = createStandardSlot( 'CoreAdminUISidebar', 'aside', styles.adsContainer );
 
 export const {
 	Fill: SettingsHeaderActionsFill,
 	Slot: SettingsHeaderActionsSlot,
-} = createStandardSlot( 'PdfEmbedAdminUIHeaderActions' );
+} = createStandardSlot( 'CoreAdminUIHeaderActions' );
 
 export const {
 	Fill: SettingsBeforeFormFill,
 	Slot: SettingsBeforeFormSlot,
-} = createStandardSlot( 'PdfEmbedAdminUIBeforeForm' );
+} = createStandardSlot( 'CoreAdminUIBeforeForm' );
 
 export const {
 	Fill: SettingsAfterFormFill,
 	Slot: SettingsAfterFormSlot,
-} = createStandardSlot( 'PdfEmbedAdminUIAfterForm' );
+} = createStandardSlot( 'CoreAdminUIAfterForm' );
 
 // Provider principale
 export function SettingsProvider( { children }: { children: ReactNode } ) {

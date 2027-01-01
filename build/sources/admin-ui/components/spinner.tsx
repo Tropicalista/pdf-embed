@@ -11,7 +11,7 @@ export function LoadingSpinner() {
 				className={ styles.stageLoading }
 			>
 				<Spinner color="currentColor" />
-				<span>{ __( 'Loading…', 'pdf-embed' ) }</span>
+				<span>{ __( 'Loading…', 'formello-forms-core' ) }</span>
 			</Stack>
     );
 }

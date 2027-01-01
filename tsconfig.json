@@ -17,17 +17,11 @@
     },
     "include": [
         "global.d.ts",
-        "routes/**/*",
-        "packages/*/src/**/*",
-        "packages/src/components/resetButton.tsx", 
-        "packages/src/components/help.tsx", 
-        "packages/src/components/constants.tsx"    
+        "routes/**/*"
     ],
     "exclude": [
         "node_modules",
         "build",
-        "build-module",
-        "packages/*/build",
-        "packages/*/build-module"
+        "build-module"
     ]
 }
